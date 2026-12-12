@@ -45,3 +45,23 @@ test('native contact fallback and speaking inquiry links are ready before JavaSc
   assert.match(read('speaking'), /href="\/contact\?interest=speaking"/);
   assert.match(read(''), /href="\/speaking"/);
 });
+
+test('the cowboy short follows Imogen on both pages and loads the full film only on request', () => {
+  const story = '/blog/my-weird-singing-ai-heads-taught-me-the-most-important-ai-skill';
+  const film = '/films/a-fistful-of-vowels.mp4';
+  for (const [slug, lead] of [['', 'imogen'], ['work', 'thelastinvention']]) {
+    const html = read(slug);
+    const cards = [...html.matchAll(/<article id="([^"]+)" class="(?:study|plate\b[^"]*)"[^>]*>[\s\S]*?<\/article>/g)];
+    assert.deepEqual(cards.map((card) => card[1]), [
+      lead, 'singing-cowboy-heads', 'kingoftheprompts', 'figmoss', 'fishbowl', 'andthen',
+    ]);
+    const card = cards[1][0];
+    assert.ok(card.includes('href="' + story + '"'));
+    assert.ok(card.includes('href="' + film + '"'));
+    assert.ok(card.includes('Hear them sing'));
+    assert.match(card, /<video[^>]*src="\/loops\/cowboys.mp4"[^>]*preload="none"/i);
+    assert.ok(!html.includes('src="' + film + '"'));
+  }
+  assert.ok(read('').includes('href="/#singing-cowboy-heads"'));
+  assert.equal(relatedWork(story.slice('/blog/'.length))[0], '/work#singing-cowboy-heads');
+});

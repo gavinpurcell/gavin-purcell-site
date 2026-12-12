@@ -59,8 +59,7 @@ export default function SpeakingPage() {
           <h1 className="page-title">AI keynotes</h1>
           <p className="page-lede">
             I used to run <em>The Tonight Show Starring Jimmy Fallon</em>. Now I make
-            documentaries with a host who doesn’t exist. I show creative teams what
-            worked, what went sideways and what I’d try next.
+            documentaries with a host who doesn’t exist.
           </p>
           <BookingLink />
         </div>
@@ -72,13 +71,14 @@ export default function SpeakingPage() {
         <div>
           <h3>What’s Real, What’s Hype, and What to Do About It</h3>
           <p>
-            For a conference audience with everyone from daily AI users to people who
-            would very much like to change the subject. I take an impressive demo and
-            ask what happens the second time you try it, on a deadline, with your own material.
+            This one’s for the person in your office who tries every new AI tool
+            and the person sitting next to them who would very much like to
+            change the subject.
           </p>
           <p>
-            You’ll leave with a way to test one task from your own job, compare the
-            result with how you do it today and count the time you spend fixing mistakes.
+            We take a demo that looks amazing and try it a second time with
+            different material. How much time did it save? OK, now count the time
+            you spent fixing what it got wrong.
           </p>
         </div>
 
@@ -86,14 +86,14 @@ export default function SpeakingPage() {
         <div>
           <h3>How Creative Teams Will Work in 2027</h3>
           <p>
-            For producers, studio leaders and creative teams. I walk through the four
-            days it took to make <Link to="/the-last-invention">The Last Invention</Link>,
-            a 27-minute documentary with an AI host. At one point she needed a little
-            more personality. What kind of note do you give a person who doesn’t exist?
+            What kind of note do you give a person who doesn’t exist?
           </p>
           <p>
-            You’ll learn how to break a production into jobs an AI can do, decide
-            where a human should review the work and write notes that make the next cut better.
+            In Imogen’s case, she needed a lot more personality. She’s the host of{' '}
+            <Link to="/the-last-invention">The Last Invention</Link>, a 27-minute
+            documentary I made with my AI agent, Fig. I walk producers through those
+            four days, from the prompt I gave Fig on Thursday evening to the cut
+            we had on Sunday night.
           </p>
         </div>
 
@@ -104,8 +104,8 @@ export default function SpeakingPage() {
               Banff World Media Festival, 2025
             </a>
             <br />
-            Kevin Pereira and I showed how to use AI to test a creative idea before
-            committing to a full production.
+            Kevin Pereira and I showed how to try out a show idea with AI before
+            spending the money to produce it.
           </p>
           <p>
             <a href="https://global.natpe.com/2025/sessions/73340/whileyouwerewatching/">
@@ -129,8 +129,7 @@ export default function SpeakingPage() {
         <h2>Book a talk</h2>
         <div>
           <p>
-            I tailor keynotes and panels to your audience. Send me the date, location and
-            who’s coming. I’ll reply within two business days.
+            Send me the date, location and who’s coming. I’ll reply within two business days.
           </p>
           <BookingLink />
         </div>

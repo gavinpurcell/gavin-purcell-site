@@ -9,17 +9,17 @@ const ORIGIN = 'https://gavinpurcell.com';
 const pages = {
   '/': {
     title: 'Gavin Purcell | Creative Technologist and AI Speaker',
-    description: 'Emmy-winning Tonight Show showrunner turned creative technologist. I build AI shows, characters and tools, lead workshops for media teams, and co-host AI For Humans.',
+    description: 'Gavin Purcell is an Emmy-winning former Tonight Show showrunner, creative technologist and AI For Humans co-host. Book an AI workshop or keynote for your team.',
   },
   '/about': {
     title: 'About Gavin Purcell',
-    description: 'From The Tonight Show, Vox Media and G4 to AI For Humans. How I went from running television shows to building with AI.',
+    description: 'How I went from running The Tonight Show Starring Jimmy Fallon to being interviewed by an AI host I helped create.',
     image: '/gavin-photo-og.jpg',
     type: 'profile',
   },
   '/work': {
     title: 'AI projects and case studies by Gavin Purcell',
-    description: 'How I made the Imogen Ashby documentaries, King of the Prompts, The Fishbowl, Fig & Moss and AndThen.',
+    description: 'How I made the Imogen Ashby documentaries, The Singing Cowboy Heads, King of the Prompts, Fig & Moss, The Fishbowl and AndThen.',
   },
   '/speaking': {
     title: 'Gavin Purcell | AI keynote speaker for media and entertainment',
@@ -28,7 +28,7 @@ const pages = {
   },
   '/blog': {
     title: 'Writing by Gavin Purcell | AI For Humans',
-    description: 'Field notes on new AI models, creative tools and production experiments from the AI For Humans newsletter.',
+    description: 'Gavin Purcell’s weekly AI For Humans newsletter, including how he made three documentaries with an AI host and got four cowboy heads to sing.',
   },
   '/contact': {
     title: 'Contact Gavin Purcell',

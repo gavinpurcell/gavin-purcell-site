@@ -6,35 +6,29 @@ export default function FAQ() {
 
   const faqs = [
     {
-      question: "What services does Gavin Purcell offer?",
-      answer: "There are three ways to work with me:",
-      bullets: [
-        'The AI Jumpstart: a half-day or full-day hands-on workshop where your creative team builds working AI workflows on real projects',
-        'Fractional Creative Technologist: ongoing monthly advisory for media and creative orgs that want senior AI leadership without the full-time hire',
-        'Keynotes and Speaking: practical, funny, zero-hype talks on AI and creativity for conferences and company events'
-      ],
-      closing: "Most importantly, I approach all of this with a human-first lens and a good sense of humor... because navigating change shouldn't feel like a chore."
+      question: 'What can I hire you for?',
+      answer: 'I teach AI workshops, advise media teams and give talks. If you’ve got something weirder in mind, I’d love to hear about it.',
     },
     {
-      question: "What does an engagement cost?",
-      answer: "It depends on scope, so I don't publish rates. Workshops, ongoing advisory, and keynotes are all priced differently. The budget range you pick in the contact form isn't a commitment; it just helps me point you at the right option (or tell you honestly if I'm not the right fit) in my first reply."
+      question: 'How much does it cost to work with you?',
+      answer: 'I price workshops, talks and longer projects separately. Pick a rough budget on the form and I’ll tell you what I can do for it. You’re not committing to anything.',
     },
     {
-      question: "How does Gavin approach AI consulting differently?",
-      answer: "I've spent 20+ years actually creating content at scale, from The Tonight Show to digital media startups. I'm not a consultant who just reads about AI... I use it every day in production through AI For Humans and AndThen. That keeps me constantly up to date on the newest tools, models, and workflows as they emerge. I know what actually works versus what's just hype, and I focus on practical implementation that adds real value to your workflows, not buzzwords and theoretical frameworks."
+      question: 'What does running a TV show have to do with AI consulting?',
+      answer: 'When I see an amazing AI video, I want to know how many tries it took. And if I give you a note, can you change just that one thing without screwing up the part I liked? That second question comes up a LOT in production.',
     },
     {
-      question: "What's the typical engagement process?",
-      answer: "We start with a conversation about your specific challenges and goals. If there's a good fit, I'll create a customized approach based on what you actually need, not a one-size-fits-all package. Engagements can range from a focused strategy session to ongoing advisory work. The outcome is always practical guidance that moves your team forward."
+      question: 'Where do we start?',
+      answer: 'Tell me what you’re making and show me the part that’s driving you nuts. That usually tells us pretty quickly whether a workshop will do it or you need me around a little longer.',
     },
     {
-      question: "Is Gavin available for speaking engagements?",
-      answer: "Yes! I speak at conferences, company events, and team offsites on topics like AI in media, digital transformation, and content strategy. My talks focus on making complex topics accessible and actionable, with stories from two decades in the industry. Whether you need a keynote, workshop, or panel discussion, I tailor every presentation to your audience and goals. Reach out to discuss availability and topics."
+      question: 'Do you speak at company offsites?',
+      answer: 'Yes. I do team offsites and company events as well as conference keynotes and panels. Send me the date, where it’s happening and who’ll be there.',
     },
     {
-      question: "What industries has Gavin worked with?",
-      answer: "I've worked across a wide range of industries over two decades. Television and streaming (The Tonight Show, major networks), digital media companies (Vox Media, G4), technology startups, gaming, and podcasting. My client experience includes Fortune 500 companies, media organizations, and early-stage startups. The common thread is helping teams create better content and navigate transformation, regardless of sector."
-    }
+      question: 'What kinds of teams have you worked with?',
+      answer: 'I’ve worked in network television, streaming, digital media, gaming and podcasting. I ran The Tonight Show Starring Jimmy Fallon and led creative teams at Vox Media and G4. My clients have ranged from early-stage startups to Fortune 500 companies.',
+    },
   ];
 
   const toggleFAQ = (index) => {
@@ -72,15 +66,7 @@ export default function FAQ() {
               inert={openIndex !== index}
             >
               <div className="faq-answer-content">
-                {faq.answer && <p>{faq.answer}</p>}
-                {faq.bullets && faq.bullets.length > 0 && (
-                  <ul className="faq-bullet-list">
-                    {faq.bullets.map((bullet, i) => (
-                      <li key={i}>{bullet}</li>
-                    ))}
-                  </ul>
-                )}
-                {faq.closing && <p>{faq.closing}</p>}
+                <p>{faq.answer}</p>
               </div>
             </div>
           </div>

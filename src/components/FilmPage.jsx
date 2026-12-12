@@ -9,76 +9,86 @@ const transcripts = import.meta.glob('../content/transcripts/*.txt', { eager: tr
 function BehindTheScenes({ slug }) {
   if (slug === 'do-i-feel-anything') return (
     <>
-      <h2>How it got made</h2>
+      <h2>Imogen interviews me</h2>
       <p>
-        In the first film I could give Imogen notes without having to appear on camera.
-        For the second one, we turned the interview around. Fig came up with the questions
-        and I answered them. The interview was assembled in the edit, so the timing of
-        each pause became part of the conversation.
+        Fig came up with the questions. I recorded my answers and then got
+        follow-up questions based on what I’d said. We cut it all together
+        afterward. As Imogen puts it, “The slight delay was 87 minutes.”
       </p>
       <p>
-        The film also shows some of the Imogens we didn’t use. Pick a different take
-        and you get a slightly different person. That’s an odd thing to have to think
-        about when the film is asking whether she feels anything.
+        One of the things she (it?) wanted to know was why I say please to an AI.
+        Part of my answer was “I want to be the guy who says please in the AI
+        training data.”
       </p>
-      <p><Link to="/blog/claude-sent-the-cops-a-fake-murder-tip">Read the production notes from the week we released it</Link>.</p>
+      <h2>The other Imogens</h2>
+      <p>
+        You also get to see some of the Imogens we didn’t use. Pick a different take
+        and you get a slightly different person.
+      </p>
+      <p><Link to="/blog/claude-sent-the-cops-a-fake-murder-tip">More on making the second film</Link></p>
     </>
   );
   if (slug === 'what-do-you-want-to-be') return (
     <>
       <h2>One school year</h2>
       <p>
-        We gave Imogen one student to follow. Jamie and her family are fictional.
-        The research Imogen looks at along the way includes a high school math study
-        in Turkey and a tutoring program in Nigeria. Watch what happens when the
-        student has to do the next problem alone.
+        In September, Jamie’s teacher asks her what she wants to be when she
+        grows up. She has until June to write the essay. The AI helping her
+        cheat on her homework is also narrating the film.
       </p>
-      <h2>How it got made</h2>
       <p>
-        Fig wrote the script, planned each shot and cut the film in code. We used
-        Seedance on Runway to create Jamie, her family and Imogen one shot at a time.
-        The school calendar gave us a way to return to the same kid as the question
-        grew from who wrote her essay to what kind of work she might do in 2040.
+        We made up Jamie and her family. The math study in Turkey and the
+        after-school tutoring program in Nigeria both happened. If you’ve got
+        a kid in school, I’d love to know how the dinner table test near the
+        end of the film goes at your house.
       </p>
-      <p><Link to="/blog/is-this-the-ai-bubble-finally-popping">Read the newsletter that introduced the film</Link>.</p>
+      <h2>How we got to cut six</h2>
+      <p>
+        Fig wrote the script and edited the film. We used Seedance on Runway and
+        Nano Banana for the visuals. Two AI critics reviewed each cut before
+        I got to it. I sent about five rounds of notes on this one and Fig
+        went through the fixes one by one.
+      </p>
+      <p><Link to="/blog/is-this-the-ai-bubble-finally-popping">What I wrote the week we released it</Link></p>
     </>
   );
   return (
     <>
-      <h2>What it is</h2>
+      <h2>The original assignment</h2>
       <p>
-        Five questions everyone is asking about AI, answered by someone who would know. What
-        actually is it, and what do people mean by superintelligence? Is it coming for your
-        job? What happens inside the data center when you ask it something? What if it all
-        goes right? And in a world of AI actors and deepfakes, can you trust anything it tells
-        you? It started as five short films and became one long cut with a cold open, a host,
-        and a point of view.
+        I asked <strong>Fig</strong>, my Claude Code agent, for a five-minute
+        explainer on superintelligence. I ended <Link to="/blog/claude-opus-5-5-has-taste">
+          the prompt
+        </Link> with “ask me any questions you have but good googly moogly impress me sir.”
+      </p>
+      <p>
+        That was Thursday evening. By Sunday night we had five short films and
+        a 27-minute cut with a cold open and a host named Dr Imogen Ashby.
       </p>
 
-      <h2>How it got made</h2>
+      <h2>What Fig did</h2>
       <p>
-        <strong>Fig</strong> is the AI agent I work with every day (it runs on Claude Opus
-        5.5). Fig wrote the scripts, designed the host, directed every shot by prompt, checked
-        every line by ear with two speech-recognition passes, cut the film in code, and built
-        the graphics and the credits. Every shot, every performance, and every word of
-        Imogen&rsquo;s voice was generated with <strong>Seedance 2.5 on Runway</strong>. The
-        score is Lyria 3, the stills and set references are Nano Banana Pro, and the graphics
-        are HyperFrames. It took four days, Thursday evening to Sunday night.
+        Fig was running on Claude Opus 5.5. I connected it to Runway so it could
+        generate the shots on its own. Fig wrote the scripts, designed Imogen,
+        directed the shots and edited the whole thing in code. It even ran
+        speech recognition twice on each line to check what came out of her mouth.
+      </p>
+      <p>
+        We used <strong>Seedance 2.5 on Runway</strong> for the video and Imogen’s
+        voice, Nano Banana Pro for stills and set references, Lyria 3 for the score
+        and HyperFrames for the graphics and credits.
       </p>
 
-      <h2>What &ldquo;mostly autonomous&rdquo; means</h2>
+      <h2>What I did</h2>
       <p>
-        My job was the one I did for twenty years: showrunner. I wrote the brief, watched every
-        cut, and gave notes. Imogen needed a lot more personality. Two close-ups were
-        ping-ponging. A word was mispronounced. Fig did the making, I did the deciding, and
-        the gap between those two jobs is the most interesting thing I learned. The tools can
-        make almost anything now. Knowing what&rsquo;s good is still the work.
+        Pretty much my old job. I watched every cut and gave notes. Imogen needed
+        a lot more personality. We were ping-ponging between two close-ups.
+        She’d mispronounced a word.
       </p>
-
-      <h2>The lesson</h2>
       <p>
-        Consistency is the whole game. One believable host across 137 lines and four days of
-        generation is what makes it read as television instead of a demo.
+        If you go back to fix that one word, you still
+        need the woman saying it to look and sound like the woman you’ve been
+        watching for the last ten minutes. Imogen had 137 lines.
       </p>
     </>
   );
@@ -155,7 +165,7 @@ export default function FilmPage({ film }) {
           </div>
           <p className="page-meta">
             Dr Imogen Ashby is a fictional AI presenter. See <Link to="/work">more of my work</Link> or
-            ask about <Link to="/speaking">a talk on making this series</Link>.
+            <Link to="/speaking">my talk about making this series</Link>.
           </p>
         </div>
       </div>

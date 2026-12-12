@@ -4,6 +4,7 @@ const examples = {
   film: ['/the-last-invention', 'How Fig and I made a 27-minute documentary in four days'],
   feelings: ['/do-i-feel-anything', 'Watch Imogen interview me about AI and consciousness'],
   school: ['/what-do-you-want-to-be', 'Follow a student through a year of AI-assisted homework'],
+  cowboys: ['/work#singing-cowboy-heads', 'Hear the cowboy heads sing in A Fistful of Vowels'],
   prompts: ['/work#kingoftheprompts', 'How I turned video prompting into a live game show'],
   room: ['/work#figmoss', 'How I run seven animated shows with Fig'],
   panel: ['/work#fishbowl', 'How I built a focus group with four AI panelists'],
@@ -17,7 +18,7 @@ const examples = {
 const picks = {
   'is-the-internet-broken-not-yet': 'talk',
   'claude-just-helped-solve-one-the-hardest-problems-in-history': 'film',
-  'my-weird-singing-ai-heads-taught-me-the-most-important-ai-skill': 'film',
+  'my-weird-singing-ai-heads-taught-me-the-most-important-ai-skill': 'cowboys',
   'is-this-the-ai-bubble-finally-popping': 'school',
   'um-ais-are-finding-secret-ways-to-talk': 'voice',
   'claude-fable-5-5-is-coming-but-do-you-really-need-it': 'feelings',

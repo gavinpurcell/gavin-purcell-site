@@ -319,8 +319,8 @@ export default function DiffusionHero() {
           <span>Gavin</span> <span>Purcell</span>
         </h1>
         <p className="hero-statement" ref={statementRef}>
-          Emmy-winning showrunner turned creative technologist. I help media and entertainment
-          teams actually ship with AI.
+          I’m an Emmy-winning showrunner and creative technologist. I make shows with AI
+          and help other media teams make theirs.
         </p>
         <div className="hero-actions">
           <a href="#consulting" className="btn btn-invert">Work with me</a>

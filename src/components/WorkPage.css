@@ -1,5 +1,5 @@
 /* Case studies for /work. Extends Page.css. Each study opens with its plate
-   and vitals, then three short columns, then the lesson at poster scale. */
+   and vitals, then three short columns and an optional pull quote. */
 
 .work-list {
   border-top: 1px solid var(--blue);
@@ -21,6 +21,10 @@
 /* Alternate which side the picture sits on, so the page does not ladder. */
 .study:nth-child(even) .study-picture {
   order: 2;
+}
+
+.study-picture:has(.film-trigger) {
+  align-self: center;
 }
 
 .study-tag {
@@ -135,5 +139,11 @@
 
   .study:nth-child(even) .study-picture {
     order: 0;
+  }
+
+  #singing-cowboy-heads .study-name {
+    font-size: clamp(2rem, 10.6vw, 4rem);
+    line-height: 0.94;
+    text-wrap: balance;
   }
 }

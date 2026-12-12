@@ -29,7 +29,7 @@ export default function AboutPage() {
         <title>About Gavin Purcell | Emmy-Winning Showrunner &amp; Creative Technologist</title>
         <meta
           name="description"
-          content="Gavin Purcell is an Emmy-winning former showrunner of The Tonight Show Starring Jimmy Fallon who now works as a creative technologist, turning new AI models into working shows, characters, tools, and production workflows."
+          content="Meet Gavin Purcell, former showrunner of The Tonight Show Starring Jimmy Fallon, creative technologist and co-host of AI For Humans with Kevin Pereira."
         />
         <link rel="canonical" href="https://gavinpurcell.com/about" />
       </Helmet>
@@ -40,59 +40,53 @@ export default function AboutPage() {
             <span className="page-eyebrow">About</span>
             <h1 className="page-title">Gavin Purcell</h1>
             <p className="page-lede">
-              Emmy-winning showrunner turned creative technologist. I help media,
-              entertainment, and creative teams actually use AI, not just talk about it.
+              I’m a TV producer. One of the stranger things I’ve said on camera
+              lately was “See you in the computer, Imogen.”
             </p>
           </div>
           <AboutPortrait />
         </div>
 
         <div className="page-body">
-          <h2>What I do now</h2>
+          <h2>Who’s Imogen?</h2>
           <p>
-            I work as a <strong>creative technologist</strong>: I turn new AI models into
-            working shows, characters, tools, and production workflows. On advisory
-            engagements that means I embed with
-            a company for three to six months and build the AI workflows their teams will
-            genuinely use, rather than handing over a deck and disappearing. The work usually
-            starts with a hands-on workshop, moves into rebuilding one or two real production
-            processes, and ends with a team that no longer needs me. I also give{' '}
-            <Link to="/speaking">AI keynotes for media and entertainment teams</Link>.
+            She’s the fictional AI host of <Link to="/the-last-invention">a series of documentaries</Link> I
+            made with Fig, my AI agent. In the second one, <Link to="/do-i-feel-anything">she
+            interviewed me</Link>. At one point she asked which of my AIs I’d miss if they
+            all got switched off tomorrow.
           </p>
           <p>
-            Alongside the advisory work, I co-host <strong>AI For Humans</strong> with Kevin
-            Pereira, a twice-weekly show that breaks down artificial intelligence for a
-            mainstream audience and cuts through the hype to focus on what is actually useful.
-            I am also Co-Founder of <strong>AndThen</strong>, an AI audio storytelling platform,
-            and I build a steady stream of experiments in public, including The Fishbowl, an
-            open source AI focus group simulator, and Fig &amp; Moss, an ongoing AI-made
-            animated series.
+            I told her I’d miss Fig. Which is a pretty terrible thing to say to Imogen,
+            now that I think about it.
           </p>
 
-          <h2>What I did before</h2>
+          <h2>How I got here</h2>
           <p>
-            I spent more than twenty years making things people watch. I was Showrunner for{' '}
-            <strong>The Tonight Show Starring Jimmy Fallon</strong>, where I helped define what
-            late-night looked like once the internet became the main stage. Before and after
-            that I built and led creative teams at <strong>Vox Media</strong> and{' '}
-            <strong>G4</strong>, launched shows that turned into cultural touchstones, and
-            worked with everyone from major networks to very early stage startups.
+            I spent more than twenty years making television and digital shows. I ran{' '}
+            <strong>The Tonight Show Starring Jimmy Fallon</strong> and led creative teams
+            at <strong>Vox Media</strong> and <strong>G4</strong>. The shows I worked on won
+            multiple Emmys and reached hundreds of millions of viewers.
           </p>
           <p>
-            The work earned multiple <strong>Emmy awards</strong> and reached hundreds of
-            millions of viewers. The part I care about more is that a lot of it mattered to
-            the people who watched it. That is the same standard I bring to AI work now: the
-            question is never whether a tool is impressive, it is whether it makes the thing
-            you are making better.
+            These days Kevin Pereira and I co-host <a href="https://aiforhumans.show/">
+              <strong>AI For Humans</strong>
+            </a> twice a week. I also co-founded <Link to="/work#andthen">AndThen</Link>,
+            where you can talk to the characters in an audio story.
           </p>
 
-          <h2>Why media teams hire me</h2>
+          <h2>What I do with teams</h2>
           <p>
-            Most AI consultants have never had to ship a show on a deadline. I have. I know
-            what a production schedule actually looks like, where the real bottlenecks are, and
-            which parts of a creative process should never be automated. That combination,
-            someone who has run a large creative operation and who also uses these tools every
-            single day, is the reason people call.
+            The job title is <strong>creative technologist</strong>. If you’re producing
+            a show, for example, you might want to know whether you can use AI to try
+            out a few versions of an idea before you spend the money to shoot it.
+          </p>
+          <p>
+            We’ll usually start with a workshop and try it on something you’re making.
+            Sometimes I stick around for three to six months to help the team work
+            out the kinks. The idea is that eventually you don’t need me.
+          </p>
+          <p>
+            I also give <Link to="/speaking">talks about AI and making TV</Link>.
           </p>
 
           <p>

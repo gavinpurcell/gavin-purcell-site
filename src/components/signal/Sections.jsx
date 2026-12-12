@@ -21,9 +21,11 @@ export function Intro() {
   return (
     <section id="about" className="section-block intro">
       <p className="intro-lede">
-        I've spent twenty years making things people watch, from network television to
-        digital media to podcasting. These days I build with AI every day, and help
-        creative teams do the same without the hype.
+        I’ve spent twenty years making things people watch. Lately that’s included
+        three documentaries and, for reasons I can sort of explain,{' '}
+        <Link className="intro-story" to="/#singing-cowboy-heads">
+          four singing cowboy heads
+        </Link>.
         <Link to="/about" className="intro-more">The longer version</Link>
       </p>
       <dl className="facts">
@@ -90,9 +92,8 @@ export function AIForHumansBlock() {
         </div>
         <div className="aifh-side">
           <p className="aifh-copy">
-            Co-hosted with Kevin Pereira, AI For Humans is a twice-weekly guide to understanding
-            artificial intelligence. We cut through the hype, explain the tech, and focus on what
-            actually matters: making AI accessible, entertaining, and useful for everyone.
+            Kevin Pereira and I try out new AI tools and get together twice a week
+            to talk about what the hell just happened in AI.
           </p>
           <blockquote className="aifh-quote">
             <p>“Hands-down the best pure AI podcast for everyday users.”</p>
@@ -139,7 +140,7 @@ export function Writing() {
     <section id="latest-post" className="section-block writing">
       <div className="block-head">
         <h2 className="block-title">Writing</h2>
-        <p className="block-note">Field notes on new models and tools. <Link to="/blog">All posts</Link></p>
+        <p className="block-note">From my weekly AI For Humans newsletter. <Link to="/blog">All posts</Link></p>
       </div>
       <div className="writing-grid">
         <article
@@ -182,35 +183,33 @@ const offers = [
     kind: 'Workshop',
     title: 'The AI Jumpstart',
     description:
-      'A half-day or full-day working session for creative and media teams. Not a lecture: your team leaves with working AI workflows built on your actual projects.',
+      'Bring something you’re making. We’ll spend a half day or a full day trying AI on the part that’s giving you trouble.',
     includes: [
-      "Hands-on with your team's real work",
-      'Tool stack recommendations you can defend',
-      'Workflows your team keeps using Monday',
-      'Follow-up playbook',
+      'A chance to compare the results with how you do it now',
+      'My take on which ones are worth paying for',
+      'Written instructions so you can do it again without me',
     ],
   },
   {
     kind: 'Ongoing advisory',
     title: 'Fractional Creative Technologist',
     description:
-      'Senior AI leadership for your creative org without the full-time hire. Usually three to six months of recurring working sessions where we ship real workflows, not decks. A few teams at a time.',
+      'I work with a few teams at a time, usually for three to six months. We pick one or two things that take forever to do and see where AI can help.',
     includes: [
-      'Monthly strategy and roadmap sessions',
-      'Tool and vendor evaluation',
-      'Team upskilling plan',
-      'Direct line to me between sessions',
+      'Monthly working sessions',
+      'Help choosing tools and training the people who’ll use them',
+      'You can reach me directly between sessions',
     ],
   },
   {
     kind: 'On stage',
     title: 'Keynotes and speaking',
     href: '/speaking',
-    description: 'Two decades of TV plus daily hands-on AI, on your stage. Funny, practical, zero hype.',
+    description:
+      'One of my talks is about the weekend I gave my AI agent nearly every job on a documentary and kept the showrunner job for myself.',
     includes: [
       'AI for Actual Humans: What’s Real, What’s Hype, and What to Do About It',
       'The AI-Native Studio: How Creative Teams Will Work in 2027',
-      'Custom talks built for your audience',
     ],
   },
 ];
@@ -219,10 +218,6 @@ export function Consulting() {
   return (
     <section id="consulting" className="section-block consulting">
       <h2 className="consult-title">Your AI strategy needs a showrunner.</h2>
-      <p className="consult-sub">
-        I work with media companies, entertainment brands, and creative teams that know AI
-        matters and want someone who has actually shipped with it. Three ways in.
-      </p>
       <div className="offers">
         {offers.map((o) => (
           <article key={o.title} className="offer">
@@ -257,8 +252,7 @@ export function Contact() {
         <div className="contact-intro">
           <h2 className="contact-title">Tell me what you're working on.</h2>
           <p>
-            A few sentences is plenty. The budget question just helps me point you at the
-            right offer.
+            A few sentences is plenty. Still figuring out the budget? Pick “Not sure yet.”
           </p>
           <a className="contact-email" href="mailto:gavin@gavinpurcell.com">gavin@gavinpurcell.com</a>
         </div>

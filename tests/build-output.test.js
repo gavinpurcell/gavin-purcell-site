@@ -135,7 +135,7 @@ test('each page links its own markdown twin', () => {
 
 test('the homepage markdown keeps the FAQ questions, not only the answers', () => {
   const md = readFileSync(join(DIST, 'index.md'), 'utf8');
-  assert.match(md, /^#### What does an engagement cost\?/m);
+  assert.match(md, /^#### How much does it cost to work with you\?/m);
 });
 
 test('the Beehiiv sync turns newsletter email HTML into clean post HTML', async () => {

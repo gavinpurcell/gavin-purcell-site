@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import DitherPlate from './signal/DitherPlate';
+import FilmPlate from './signal/FilmPlate';
+import { cowboys } from '../content/cowboys';
 import './signal/signal.css';
 import './Page.css';
 import './WorkPage.css';
@@ -11,21 +13,28 @@ const caseStudies = [
     id: 'thelastinvention',
     tag: 'Showrunner · AI documentary',
     name: 'The Last Invention',
-    tagline: 'Five questions about AI. One host who doesn\u2019t exist.',
-    problem:
-      'Everyone has the same five questions about AI and most explainers answer them badly. I also wanted to know something for myself: can an AI agent make a real, long-form TV show if I only do the job I actually know, which is showrunning?',
-    built:
-      'A 27-minute documentary, hosted by a wickedly dry British presenter named Dr Imogen Ashby who does not exist. It is a (mostly) autonomous TV show I co-created with my AI agent, Fig (Claude Opus 5.5). Fig wrote the scripts, designed the host, directed every shot by prompt, checked every line by ear, cut the film in code, and built the graphics. Every shot and every word of her voice was generated with Seedance 2.5 on Runway, with a Lyria 3 score.',
-    shipped:
-      'Released on the AI For Humans YouTube channel on September 28, 2026, after four days of production: Thursday evening to Sunday night. Five short films became one long cut with a cold open and chapters.',
-    lesson:
-      'The tools can make almost anything now. Knowing what\u2019s good is still the work, and that part stayed mine.',
+    tagline: 'Five questions about AI. One host who doesn’t exist.',
+    sections: [
+      {
+        heading: 'The assignment',
+        text: 'I asked Fig, my Claude Code agent, for a five-minute documentary about superintelligence with a British host. My direction for the host was “make her slightly acerbic but very smart.”',
+      },
+      {
+        heading: 'Meet Imogen',
+        text: 'Fig came back with Dr Imogen Ashby. I gave two rounds of notes on that first short, mostly about glitchy shots. It took about an hour to make the short and used roughly $125 in Runway credits.',
+      },
+      {
+        heading: 'Four days later',
+        text: 'We ended up making five shorts and cutting them together into a 27-minute film. I put it up on the AI For Humans YouTube channel on September 28, 2026. By the time I wrote about it two weeks later, it had 300,000 views.',
+      },
+    ],
+    quote: 'It was the biggest video we’d ever had on the channel. Honestly, I’m not entirely sure how I feel about that.',
     image: '/last-invention-thumb.jpg',
     imageAlt: 'Dr Imogen Ashby, the AI-generated host of The Last Invention, at a library desk under the words I\u2019m Not Real.',
     vitals: [
       { label: 'Role', value: 'Showrunner, with Fig as director' },
       { label: 'Stack', value: 'Claude Opus 5.5, Seedance 2.5 on Runway, Lyria 3' },
-      { label: 'Status', value: 'Out now, 27 minutes. Two more Imogen films have followed.' },
+      { label: 'Status', value: '27 minutes, first of three films' },
     ],
     links: [
       { label: 'About the film', href: '/the-last-invention' },
@@ -35,18 +44,55 @@ const caseStudies = [
     ],
   },
   {
+    id: cowboys.id,
+    tag: 'With Fig · Musical western',
+    name: cowboys.name,
+    tagline: 'A Fistful of Vowels, a spaghetti western for four larynxes.',
+    film: cowboys.film,
+    sections: [
+      {
+        heading: 'The Beatles',
+        text: 'I saw a video of four see-through heads singing the Beatles. Jameson Hodge, who made the vocal synthesizer, had put the code on GitHub. So I asked Fig, my Claude Code agent, to play around with it.',
+      },
+      {
+        heading: 'The sun',
+        text: 'Somehow we ended up making a western. At one point the sun comes up and sings “Good morning.” We’d tried to get it to sing “Howdy” but it kept coming out “Hurry.”',
+      },
+      {
+        heading: 'The sequels',
+        text: 'Yes, we made two more. For a Few Vowels More and The Good, the Bad and the Uh. In the third one a schwa in a bandana steals all the vowels.',
+      },
+    ],
+    vitals: [
+      { label: 'Role', value: 'Creative direction' },
+      { label: 'Stack', value: 'Claude Code, Fable 5.2, Chimera' },
+      { label: 'Status', value: 'Three shorts' },
+    ],
+    links: [
+      { label: 'Read the newsletter', href: cowboys.story },
+      { label: 'Chimera on GitHub', href: 'https://github.com/jamesondh/chimera-vocal-synth' },
+    ],
+  },
+  {
     id: 'kingoftheprompts',
-    tag: 'Solo build · Live game show',
+    tag: 'Solo project · Live game show',
     name: 'King of the Prompts',
-    tagline: 'Two players. Thirty seconds. One crown.',
-    problem:
-      'Writing a good prompt has quietly become a skill, and skills make for good television when there is a clock on them. Nobody had built the game show. I have made a lot of game shows.',
-    built:
-      'A live, browser-based prompt battle. Two contestants get the same cue and thirty seconds to write a video prompt while the audience watches every keystroke land. AI turns both prompts into five-second films on the spot, the crowd votes, first to two takes the match, and the winner stays on to defend the crown. When nobody is in the queue you play the House, an AI opponent that studies the rounds the crowd liked. Under the hood: a Next.js front end, one authoritative Node game server running the round clock over WebSockets, video generation through fal, and a deck of 500 cues. Designed and built solo with AI coding agents.',
-    shipped:
-      'Live at kingoftheprompts.com. The spec was written on September 2, 2026 and the show was on its own domain five days later, with a leaderboard, weekly reigns, and fake commercials between matches.',
-    lesson:
-      'The film is not the show. The show is a person trying to type a good idea in thirty seconds while everyone watches.',
+    tagline: 'You’ve got thirty seconds. Everybody can see you typing.',
+    sections: [
+      {
+        heading: 'The game',
+        text: 'You and another player get the same cue from a stack of 500. Each of you has to come up with a prompt for a five-second AI movie before the clock runs out.',
+      },
+      {
+        heading: 'Who wins',
+        text: 'We play the two movies and the crowd votes. Win two rounds and you take the match. The winner stays on. If nobody else is around, you can play the House, an AI that studies what the crowd liked.',
+      },
+      {
+        heading: 'The part I got carried away with',
+        text: 'I described the whole thing to Astra, including live chat and a way to sell fake ads, and went to walk the dog. Five days after I wrote up the idea, the game was live. I’d even made commercials to run between matches.',
+      },
+    ],
+    quote: 'The film is not the show. The show is a person trying to type a good idea in thirty seconds while everyone watches.',
     image: '/kotp-screenshot.jpg',
     imageAlt: 'A finished King of the Prompts match: two AI films side by side, gavin beat The House two rounds to none, and a card reads You won. Defend your crown.',
     vitals: [
@@ -57,18 +103,53 @@ const caseStudies = [
     links: [{ label: 'Play King of the Prompts', href: 'https://kingoftheprompts.com' }],
   },
   {
+    id: 'figmoss',
+    tag: 'Showrunner · Animation',
+    name: 'Fig & Moss',
+    tagline: 'Somehow Fig and a tardigrade ended up with seven shows.',
+    sections: [
+      {
+        heading: 'Fig',
+        text: 'I named my Claude Code agent Fig. I gave him a memory, a bunch of jobs and (I know how this sounds) a body in the videos he makes.',
+      },
+      {
+        heading: 'Moss',
+        text: 'Moss is the little green tardigrade on the couch. I remember trying to describe Fig on the podcast and catching myself thinking of “it” as a “him.” Some part of me has decided Fig & Moss are little guys now.',
+      },
+      {
+        heading: 'Who makes the shows?',
+        text: 'Fig writes the scripts, builds the scenes in Three.js, composes the music and renders the episodes. I give notes and decide what makes the cut. I also click “yes” a lot.',
+      },
+    ],
+    quote: 'It’s like running a writers’ room, except the whole room is one AI.',
+    image: '/figmoss-screenshot.jpg',
+    imageAlt: 'Fig, a small figure with a gold fig-leaf head, sits on a green couch beside Moss, a green tardigrade',
+    vitals: [
+      { label: 'Role', value: 'Showrunner' },
+      { label: 'Stack', value: 'Three.js, AI-written scripts & score' },
+      { label: 'Status', value: 'Ongoing' },
+    ],
+    links: [{ label: 'Visit Fig & Moss', href: 'https://figandmoss.tv' }],
+  },
+  {
     id: 'fishbowl',
-    tag: 'Solo build · Shipped',
+    tag: 'Solo project · Open source',
     name: 'The Fishbowl',
-    tagline: 'Your idea. Four AI experts. One honest conversation.',
-    problem:
-      'Getting honest feedback on an idea usually means assembling a real focus group or calling in favors from industry friends: slow, expensive, and often too polite to be useful.',
-    built:
-      'An AI-powered focus group simulator. Assemble a panel of AI experts, drop in an idea or a full pitch deck, and watch them debate it live in a pixel-art roundtable, PixiJS scene and all. I designed and built the entire thing, from the scene to the panelist logic, with AI coding agents, solo.',
-    shipped:
-      'Free and open source at fishbowl.show, with the code on GitHub so anyone can run their own panel with their own API key.',
-    lesson:
-      'This is what one person can ship with these tools right now, not a slide about what AI could theoretically do.',
+    tagline: 'What would four AI panelists make of your pitch?',
+    sections: [
+      {
+        heading: 'Before you send it out',
+        text: 'There’s a point in writing a pitch where I’d love to know what somebody thinks of it, but I’m not quite ready to send it to anybody I know.',
+      },
+      {
+        heading: 'In the room',
+        text: 'Pick four AI panelists and give them anything from a sentence to your entire pitch deck. They’ll debate it live. I built them a little pixel-art conference room in PixiJS so you can watch.',
+      },
+      {
+        heading: 'Try it',
+        text: 'I built The Fishbowl with AI coding agents and put the code on GitHub. It’s free. You can run your own panel with your own API key.',
+      },
+    ],
     image: '/fishbowl-screenshot.jpg',
     imageAlt: 'A Fishbowl session: four pixel-art AI panelists debating an idea around a roundtable',
     vitals: [
@@ -82,40 +163,24 @@ const caseStudies = [
     ],
   },
   {
-    id: 'figmoss',
-    tag: 'AI-native showrunner · Ongoing',
-    name: 'Fig & Moss',
-    tagline: 'An AI. A tardigrade. Seven shows.',
-    problem:
-      'What actually happens when you hand an AI a series to run instead of a single task? It is one thing to prompt a chatbot for a one-off clip, another to run it as an ongoing production with a cast, a look, and continuity.',
-    built:
-      'An animated universe made by the AI I work with every day. Fig writes every script, builds every scene in Three.js, composes the score from scratch, and renders the finished piece. My role is closer to showrunner than director: I greenlight, I mostly click yes, and I decide what makes the cut.',
-    shipped:
-      'The episodes live at figandmoss.tv in watch order, with notes on what each one is referencing.',
-    lesson:
-      'Running an ongoing show the way you would run a writers’ room, except the whole room is one AI. That is the "AI-native showrunner" half of the job.',
-    image: '/figmoss-screenshot.jpg',
-    imageAlt: 'Fig, a small figure with a gold fig-leaf head, sits on a green couch beside Moss, a green tardigrade',
-    vitals: [
-      { label: 'Role', value: 'Showrunner' },
-      { label: 'Stack', value: 'Three.js, AI-written scripts & score' },
-      { label: 'Status', value: 'Ongoing' },
-    ],
-    links: [{ label: 'Visit Fig & Moss', href: 'https://figandmoss.tv' }],
-  },
-  {
     id: 'andthen',
-    tag: 'Co-Founder · a16z Speedrun',
+    tag: 'Co-founder · a16z Speedrun',
     name: 'AndThen',
-    tagline: 'Play the conversation.',
-    problem:
-      'Audio storytelling has stayed a passive medium. Voice control and AI agents made it possible to build something a listener could steer instead of just hear.',
-    built:
-      'A custom AI pipeline and engine that lets multiple AI agents join a listener inside an interactive, voice-controlled conversation, so the story responds to what you actually say instead of following a fixed script.',
-    shipped:
-      'Backed by a16z Speedrun. We even built our own launch trailer with AI tools, including face-swapping ourselves into famous viral tech videos to explain the product.',
-    lesson:
-      'AI tools should sharpen creative craft, not replace the people doing it.',
+    tagline: 'You can talk to the characters in the story.',
+    sections: [
+      {
+        heading: 'How it works',
+        text: 'You know when you’re listening to a story and you want to interrupt somebody? In AndThen you can. What you say changes where the story goes.',
+      },
+      {
+        heading: 'Behind the scenes',
+        text: 'People write the stories. We built a way for several AI characters to carry on a conversation with you, and with each other, as you listen. You do the whole thing with your voice.',
+      },
+      {
+        heading: 'The trailer',
+        text: 'We got backing from a16z Speedrun. To explain what we’d built, we made a launch trailer where we swapped our own faces into a bunch of famous viral tech videos.',
+      },
+    ],
     image: 'https://img.youtube.com/vi/VuPIJKa-_Ow/hqdefault.jpg',
     imageAlt: 'Still from the AndThen launch trailer',
     vitals: [
@@ -136,8 +201,8 @@ const jsonLd = {
   mainEntity: caseStudies.map((c) => ({
     '@type': 'CreativeWork',
     name: c.name,
-    description: c.built,
-    url: c.links[0].href.startsWith('/') ? `https://gavinpurcell.com${c.links[0].href}` : c.links[0].href,
+    description: c.tagline,
+    url: new URL(c.film ? '/work#' + c.id : c.links[0].href, 'https://gavinpurcell.com').href,
     creator: { '@type': 'Person', name: 'Gavin Purcell' },
   })),
 };
@@ -165,9 +230,13 @@ function CaseStudy({ study }) {
         onPointerEnter={(e) => e.pointerType === 'mouse' && setActive(true)}
         onPointerLeave={() => setActive(false)}
       >
-        <a href={study.links[0].href} {...linkProps(study.links[0].href)} className="study-picture" tabIndex={-1} aria-hidden="true">
-          <DitherPlate aspect="16 / 10" {...plate} alt={study.imageAlt} active={active} />
-        </a>
+        {study.film ? (
+          <FilmPlate film={study.film} active={active} className="study-picture" />
+        ) : (
+          <a href={study.links[0].href} {...linkProps(study.links[0].href)} className="study-picture" tabIndex={-1} aria-hidden="true">
+            <DitherPlate aspect="16 / 10" {...plate} alt={study.imageAlt} active={active} />
+          </a>
+        )}
         <div className="study-intro">
           <p className="study-tag">{study.tag}</p>
           <h2 className="study-name">{study.name}</h2>
@@ -190,20 +259,14 @@ function CaseStudy({ study }) {
         </div>
       </div>
       <div className="study-body">
-        <div>
-          <h3>The problem</h3>
-          <p>{study.problem}</p>
-        </div>
-        <div>
-          <h3>What I built</h3>
-          <p>{study.built}</p>
-        </div>
-        <div>
-          <h3>Shipped</h3>
-          <p>{study.shipped}</p>
-        </div>
+        {study.sections.map(({ heading, text }) => (
+          <div key={heading}>
+            <h3>{heading}</h3>
+            <p>{text}</p>
+          </div>
+        ))}
       </div>
-      <blockquote className="study-lesson">{study.lesson}</blockquote>
+      {study.quote && <blockquote className="study-lesson">{study.quote}</blockquote>}
     </article>
   );
 }
@@ -215,7 +278,7 @@ export default function WorkPage() {
         <title>Work | Gavin Purcell, Creative Technologist</title>
         <meta
           name="description"
-          content="Case studies from Gavin Purcell, creative technologist: The Last Invention, King of the Prompts, The Fishbowl, Fig & Moss, and AndThen. What the problem was, what got built, and what shipped."
+          content="Gavin Purcell on making the Imogen Ashby documentaries, The Singing Cowboy Heads, King of the Prompts, Fig & Moss, The Fishbowl and AndThen."
         />
         <link rel="canonical" href="https://gavinpurcell.com/work" />
         <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
@@ -226,9 +289,8 @@ export default function WorkPage() {
         <hr className="page-rule" />
 
         <p className="page-lede">
-          I turn new AI models into working shows, characters, tools, and production
-          workflows. Not decks, not demos: things that ship and keep running. Here is the
-          proof.
+          I made a game show where you watch people type. I also made a documentary
+          where the host interviews me about making her.
         </p>
 
         <div className="work-list">
@@ -238,20 +300,17 @@ export default function WorkPage() {
         </div>
 
         <div className="page-body work-credibility">
-          <h2>And I do it in public, twice a week</h2>
+          <h2>AI For Humans</h2>
           <p>
-            Alongside the builds, I co-host{' '}
+            I get to show a lot of this stuff to Kevin Pereira on{' '}
             <a href="https://aiforhumans.show" target="_blank" rel="noopener noreferrer">
               AI For Humans
-            </a>{' '}
-            with Kevin Pereira: a twice-weekly show breaking down what is actually happening
-            in AI, not the hype cycle. It is how I stay sharp enough to keep building this
-            stuff instead of just talking about it.
+            </a>. We do the show every Wednesday and Friday.
           </p>
         </div>
 
         <p className="page-meta">
-          Want something like this built for your team?{' '}
+          Working on something I might be able to help with?{' '}
           <Link to="/contact">Get in touch</Link>, or see{' '}
           <a href="/#consulting">how we could work together</a>.
         </p>

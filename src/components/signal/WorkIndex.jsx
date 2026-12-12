@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import DitherPlate from './DitherPlate';
+import FilmPlate from './FilmPlate';
+import { cowboys } from '../../content/cowboys';
 
 // One plate each. `films` turns a plate into a series with its own links.
 const work = [
@@ -9,7 +11,7 @@ const work = [
     slot: 'lead',
     name: ['Imogen', 'Ashby'],
     kind: 'AI documentary series',
-    line: 'Three feature-length documentaries about AI, hosted by a presenter who doesn’t exist. A (mostly) autonomous TV series I co-created with my AI agent, Fig.',
+    line: 'My AI agent Fig and I made three films with Dr Imogen Ashby, a British TV host we made up.',
     href: '/the-last-invention',
     video: '/loops/imogen.mp4',
     poster: '/loops/imogen.jpg',
@@ -23,11 +25,21 @@ const work = [
     ],
   },
   {
+    id: cowboys.id,
+    slot: 'feature',
+    name: [cowboys.name],
+    kind: 'Musical western',
+    line: 'I’ve been wondering how much of my personal taste my AI agent Fig has picked up over time. Apparently quite a bit.',
+    href: '/work#' + cowboys.id,
+    film: cowboys.film,
+    story: cowboys.story,
+  },
+  {
     id: 'kingoftheprompts',
     slot: 'left',
     name: ['King of the', 'Prompts'],
     kind: 'Live game show',
-    line: 'Two players get thirty seconds to write a video prompt, AI films both, and the crowd votes. Spec to live domain in five days.',
+    line: 'Two people have thirty seconds to write a video prompt. AI makes both movies and you vote. I built it in five days, fake commercials and all.',
     href: 'https://kingoftheprompts.com',
     video: '/loops/kotp.mp4',
     poster: '/loops/kotp.jpg',
@@ -38,8 +50,8 @@ const work = [
     id: 'figmoss',
     slot: 'right field',
     name: ['Fig &', 'Moss'],
-    kind: 'Animated universe',
-    line: 'Seven shows written, built, scored, and rendered by the AI I work with every day.',
+    kind: 'Animation',
+    line: 'Fig has a TV career now. His co-star is a tardigrade named Moss. They’ve got seven shows.',
     href: 'https://figandmoss.tv',
     video: '/loops/figmoss.mp4',
     poster: '/loops/figmoss.jpg',
@@ -51,7 +63,7 @@ const work = [
     slot: 'left',
     name: ['The', 'Fishbowl'],
     kind: 'AI focus group',
-    line: 'Drop in an idea and four AI experts debate it live in a pixel-art roundtable. Free and open source.',
+    line: 'Give four AI panelists your pitch and watch them argue about it. Free and open source.',
     href: 'https://fishbowl.show',
     image: '/fishbowl-screenshot.jpg',
     // The screenshot's own shape: cropping it cuts the speech bubble and the name tags.
@@ -64,7 +76,7 @@ const work = [
     slot: 'right',
     name: ['AndThen'],
     kind: 'Co-founder',
-    line: 'Interactive audio where you steer human-crafted stories with your voice while AI characters talk back. Backed by a16z Speedrun.',
+    line: 'You’re listening to a story. You say something to one of the characters and they answer you. Backed by a16z Speedrun.',
     href: 'https://andthen.chat',
     video: '/loops/andthen.mp4',
     poster: '/loops/andthen.jpg',
@@ -92,18 +104,22 @@ function Plate({ item }) {
       onFocus={() => setActive(true)}
       onBlur={() => setActive(false)}
     >
-      <Anchor href={item.href} className="plate-picture" tabIndex={-1} aria-hidden="true">
-        <DitherPlate
-          video={item.video}
-          poster={item.poster}
-          image={item.image}
-          alt={item.alt}
-          aspect={item.aspect}
-          gamma={item.gamma}
-          focusY={item.focusY}
-          active={active}
-        />
-      </Anchor>
+      {item.film ? (
+        <FilmPlate film={item.film} active={active} className="plate-picture" />
+      ) : (
+        <Anchor href={item.href} className="plate-picture" tabIndex={-1} aria-hidden="true">
+          <DitherPlate
+            video={item.video}
+            poster={item.poster}
+            image={item.image}
+            alt={item.alt}
+            aspect={item.aspect}
+            gamma={item.gamma}
+            focusY={item.focusY}
+            active={active}
+          />
+        </Anchor>
+      )}
       <h3 className="plate-title">
         <Anchor href={item.href}>
           {item.name.map((part) => (
@@ -115,7 +131,10 @@ function Plate({ item }) {
         <p className="plate-line">
           <span className="plate-kind">{item.kind}.</span> {item.line}
         </p>
-        {!item.films && (
+        {item.story && (
+          <Link className="case-link" to={item.story}>Read the newsletter <span aria-hidden="true">↗</span></Link>
+        )}
+        {!item.story && !item.films && (
           <Link className="case-link" to={'/work#' + item.id} aria-label={'How I built ' + item.name.join(' ')}>How I built it <span aria-hidden="true">↗</span></Link>
         )}
         {item.films && (
@@ -139,7 +158,7 @@ export default function WorkIndex() {
       <div className="block-head work-head">
         <h2 className="block-title">Selected work</h2>
         <p className="block-note">
-          Real footage, redrawn live in two inks. More on the <Link to="/work">work page</Link>.
+          <Link to="/work">How I made these</Link>
         </p>
       </div>
       <div className="plates">

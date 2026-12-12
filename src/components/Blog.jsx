@@ -36,17 +36,17 @@ function Blog() {
   return (
     <main id="main" className="page">
       <Helmet>
-        <title>Blog - Gavin Purcell | AI & Media Insights</title>
+        <title>Writing by Gavin Purcell | AI For Humans Newsletter</title>
         <meta
           name="description"
-          content="Read the latest insights on AI, media, and technology from Gavin Purcell, host of AI For Humans podcast."
+          content="Gavin Purcell’s weekly AI For Humans newsletter, including how he made three documentaries with an AI host and got four cowboy heads to sing."
         />
         <link rel="canonical" href="https://gavinpurcell.com/blog" />
       </Helmet>
 
       <h1 className="page-title">Writing</h1>
       <p className="page-lede">
-        Field notes on new AI models and tools, from the weekly AI For Humans newsletter.
+        I write the AI For Humans newsletter every week. You can read it here.
       </p>
 
       <LeadPost post={latest} />
