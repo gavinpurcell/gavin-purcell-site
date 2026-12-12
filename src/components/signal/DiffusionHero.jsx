@@ -20,6 +20,7 @@ const STACKED_QUERY = '(max-width: 899px) and (orientation: portrait)';
 export default function DiffusionHero() {
   const sectionRef = useRef(null);
   const canvasRef = useRef(null);
+  const spillRef = useRef(null);
   const contentRef = useRef(null);
   const statementRef = useRef(null);
   const captionRef = useRef(null);
@@ -38,8 +39,10 @@ export default function DiffusionHero() {
     if (!section || !canvas || !content || !statement) return undefined;
 
     const ctx = canvas.getContext('2d');
+    const spill = spillRef.current?.getContext('2d');
     if (!ctx) return undefined;
     const nav = document.querySelector('.nav-container');
+    const sampler = range?.closest('.sampler');
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const coarsePointer = window.matchMedia('(pointer: coarse)').matches;
 
@@ -65,9 +68,12 @@ export default function DiffusionHero() {
       const stacked = window.matchMedia(STACKED_QUERY).matches;
       const top = (nav?.offsetHeight || 68) + 6;
       const bottom = stacked ? content.offsetTop + statement.offsetTop - 8 : H;
-      const left = stacked ? 0 : content.offsetLeft + 16 + Math.max(
-        ...Array.from(content.children, (el) => el.offsetLeft + Math.max(el.offsetWidth, el.scrollWidth))
-      );
+      const text = Array.from(content.children, (el) => ({
+        right: content.offsetLeft + el.offsetLeft + Math.max(el.offsetWidth, el.scrollWidth),
+        top: content.offsetTop + el.offsetTop,
+        bottom: content.offsetTop + el.offsetTop + el.offsetHeight,
+      }));
+      const left = stacked ? 0 : 16 + Math.max(...text.map((box) => box.right));
       const width = Math.max(1, W - left);
       const height = Math.max(1, bottom - top);
       const cell = Math.max(3, Math.round(W / 330));
@@ -82,6 +88,22 @@ export default function DiffusionHero() {
       canvas.style.top = `${top}px`;
       canvas.style.width = `${cols * cell}px`;
       canvas.style.height = `${rows * cell}px`;
+
+      // A separate strip keeps the portrait's grid and random sequence intact.
+      const extra = stacked ? 0 : Math.min(24, Math.floor(left / cell));
+      if (spill) {
+        const strip = spill.canvas;
+        strip.width = extra;
+        // On short landscape screens the slider can extend into the strip.
+        strip.height = sampler && sampler.offsetLeft < left + 12
+          ? Math.max(0, Math.floor((sampler.offsetTop - top - 12) / cell))
+          : rows;
+        strip.style.left = `${left - extra * cell}px`;
+        strip.style.top = canvas.style.top;
+        strip.style.width = `${extra * cell}px`;
+        strip.style.height = `${strip.height * cell}px`;
+        spill.fillStyle = '#fff';
+      }
 
       const image = ctx.createImageData(cols, rows);
       const target = new Uint8Array(cols * rows);
@@ -113,6 +135,9 @@ export default function DiffusionHero() {
       }
 
       grid = {
+        text,
+        left,
+        top,
         cols,
         rows,
         cell,
@@ -124,13 +149,37 @@ export default function DiffusionHero() {
       };
     }
 
+    function drawSpill(block, noise, seed) {
+      if (!spill || !spill.canvas.width) return;
+      const { width, height } = spill.canvas;
+      const { text, left, top, cell } = grid;
+      spill.clearRect(0, 0, width, height);
+
+      // Use the same whole squares as the current step. Bias them toward
+      // the edge, and skip any that would get close to a letter or button.
+      const bands = Math.floor(height / block);
+      const count = Math.min(12, Math.ceil(bands * Math.min(0.2, noise)));
+      for (let n = 0; n < count; n += 1) {
+        const y = Math.floor((n + hash(n, seed + 23)) * bands / count) * block;
+        const back = 1 + Math.floor(hash(y, seed + 571) ** 2 * Math.floor(width / block));
+        const px = left - back * block * cell;
+        const py = top + y * cell;
+        if (text.some((box) =>
+          px < box.right + 12 && py < box.bottom + 12 && py + block * cell > box.top - 12
+        )) continue;
+        spill.fillRect(width - back * block, y, block, block);
+      }
+    }
+
     function render(globalNoise, seed) {
       // A sampler step spans several refreshes, especially on 120 Hz screens.
-      if (!grid.localActive && grid.seed === seed && grid.noise === globalNoise) return;
+      const changed = grid.seed !== seed || grid.noise !== globalNoise;
+      if (!grid.localActive && !changed) return;
       grid.seed = seed;
       grid.noise = globalNoise;
       const { cols, rows, target, local, u32 } = grid;
       const block = globalNoise > 0 ? Math.max(1, Math.round(1 + globalNoise ** 1.5 * 9)) : 1;
+      if (changed) drawSpill(block, globalNoise, seed);
       let anyLocal = false;
       for (let y = 0; y < rows; y += 1) {
         const by = y - (y % block);
@@ -280,6 +329,7 @@ export default function DiffusionHero() {
     io.observe(section);
     ro.observe(section);
     if (nav) ro.observe(nav);
+    if (sampler) ro.observe(sampler);
     // Font loading can change the text width without resizing the hero.
     for (const child of content.children) ro.observe(child);
     section.addEventListener('pointermove', onMove);
@@ -314,6 +364,7 @@ export default function DiffusionHero() {
         role="img"
         aria-label="Portrait of Gavin Purcell, drawn in dithered pixels that resolve out of static"
       />
+      <canvas ref={spillRef} className="hero-canvas" aria-hidden="true" />
       <div className="hero-content" ref={contentRef}>
         <h1 className="hero-name">
           <span>Gavin</span> <span>Purcell</span>
