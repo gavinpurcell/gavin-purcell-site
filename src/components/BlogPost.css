@@ -268,3 +268,16 @@
   background: var(--blue);
   color: var(--white);
 }
+
+.related-work {
+  margin-top: 2.5rem;
+  padding: clamp(20px, 4vw, 36px);
+  max-width: 66ch;
+  background: var(--blue-wash);
+}
+.related-work h2 { font: 600 .95rem var(--font-mono); margin: 0 0 12px; }
+.related-work p { margin: 0; }
+.related-work a { font-size: clamp(1.3rem, 2.5vw, 2rem); font-weight: 700; line-height: 1.12; }
+.related-work a:hover { text-decoration: underline; }
+.related-work .post-invite { margin-top: 1rem; }
+.related-work .post-invite a { font-size: 1rem; font-weight: 550; text-decoration: underline; }

@@ -40,17 +40,20 @@ export default function PrivacyPage() {
             or rented to anyone.
           </p>
 
-          <h3>If you just read the site</h3>
+          <h3>Site analytics</h3>
           <p>
-            Page views are counted with{' '}
+            I use{' '}
             <a href="https://vercel.com/docs/analytics/privacy-policy" target="_blank" rel="noopener noreferrer">
               Vercel Web Analytics
             </a>
-            , which is cookieless and does not build a profile of you or follow you across
-            other websites. It records aggregate information such as which pages are popular,
-            rough country-level location, and what kind of browser and device are in use. I
-            cannot identify an individual visitor from it, and neither can you, which is the
-            point.
+            {' '}to count page views, clicks from articles to projects, clicks on “Check
+            availability” and successful contact form submissions. I don’t send your name,
+            email, budget or any other form answers to analytics.
+          </p>
+          <p>
+            Vercel gives me aggregate information such as which pages are popular, the
+            countries visitors come from and what browsers and devices they use. It
+            doesn’t use cookies or follow you across other websites.
           </p>
           <p>
             My host, <a href="https://vercel.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">Vercel</a>,
@@ -123,7 +126,7 @@ export default function PrivacyPage() {
             <a href="mailto:gavin@gavinpurcell.com">gavin@gavinpurcell.com</a>.
           </p>
 
-          <p className="page-meta">Last updated: August 21, 2026</p>
+          <p className="page-meta">Last updated December 12, 2026</p>
         </div>
       </div>
     </main>

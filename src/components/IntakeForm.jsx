@@ -1,47 +1,59 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { track } from '@vercel/analytics';
 import './IntakeForm.css';
 
-// Formspree project form "intake" (defined in formspree.json, deployed via CLI)
 const FORM_ENDPOINT = 'https://formspree.io/p/3037991238692241264/f/intake';
 
+const SPEAKING = 'Keynote or speaking';
 const INTERESTS = [
   'AI Jumpstart workshop',
   'Fractional Creative Technologist (ongoing advisory)',
-  'Keynote or speaking',
+  SPEAKING,
   'Something else',
 ];
 
 const BUDGETS = ['Under $10k', '$10k to $25k', '$25k to $50k', '$50k+', 'Not sure yet'];
 
-export default function IntakeForm() {
+export default function IntakeForm({ speaking = false }) {
   const [status, setStatus] = useState('idle'); // idle | sending | sent | error
+  const confirmation = useRef(null);
+
+  useEffect(() => {
+    if (status === 'sent') confirmation.current?.focus();
+  }, [status]);
 
   async function handleSubmit(e) {
     e.preventDefault();
     setStatus('sending');
     try {
-      const res = await fetch(FORM_ENDPOINT, {
+      const res = await fetch(e.currentTarget.action, {
         method: 'POST',
         headers: { Accept: 'application/json' },
-        body: new FormData(e.target),
+        body: new FormData(e.currentTarget),
       });
-      setStatus(res.ok ? 'sent' : 'error');
+      if (!res.ok) {
+        setStatus('error');
+        return;
+      }
     } catch {
       setStatus('error');
+      return;
     }
+    // Only count confirmed deliveries. Form data goes exclusively to Formspree.
+    setStatus('sent');
+    track('Inquiry sent');
   }
 
   if (status === 'sent') {
     return (
-      <div className="intake-sent">
-        <h4>Got it.</h4>
-        <p>I read every one of these myself and reply within a couple of days. Talk soon.</p>
+      <div className="intake-sent" ref={confirmation} tabIndex={-1} role="status">
+        <p><strong>Got it.</strong> I read every inquiry myself and reply within two business days.</p>
       </div>
     );
   }
 
   return (
-    <form className="intake-form" onSubmit={handleSubmit}>
+    <form className="intake-form" action={FORM_ENDPOINT} method="post" onSubmit={handleSubmit} aria-busy={status === 'sending'}>
       <div className="intake-row">
         <label className="intake-field">
           <span>Name</span>
@@ -54,13 +66,13 @@ export default function IntakeForm() {
       </div>
       <div className="intake-row">
         <label className="intake-field">
-          <span>Company</span>
+          <span>Company (optional)</span>
           <input name="company" type="text" autoComplete="organization" />
         </label>
         <label className="intake-field">
           <span>What do you need?</span>
-          <select name="interest" required defaultValue="">
-            <option value="" disabled>Pick one</option>
+          <select name="interest" required defaultValue={speaking ? SPEAKING : ''}>
+            <option value="">Pick one</option>
             {INTERESTS.map((o) => (
               <option key={o} value={o}>{o}</option>
             ))}
@@ -70,7 +82,7 @@ export default function IntakeForm() {
       <label className="intake-field">
         <span>Budget range</span>
         <select name="budget" required defaultValue="">
-          <option value="" disabled>Pick one</option>
+          <option value="">Pick one</option>
           {BUDGETS.map((o) => (
             <option key={o} value={o}>{o}</option>
           ))}
@@ -86,7 +98,7 @@ export default function IntakeForm() {
         />
       </label>
       {status === 'error' && (
-        <p className="intake-error">
+        <p className="intake-error" role="alert">
           That didn't send. Try again, or email{' '}
           <a href="mailto:gavin@gavinpurcell.com">gavin@gavinpurcell.com</a> directly.
         </p>

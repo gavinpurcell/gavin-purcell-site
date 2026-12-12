@@ -1,5 +1,49 @@
 [
   {
+    "id": 30,
+    "title": "Is The Internet Broken? Not Yet.",
+    "excerpt": "<p>What The AI Encryption Panic Means For You</p>",
+    "slug": "is-the-internet-broken-not-yet",
+    "date": "2026-12-07T15:00:00.000Z",
+    "modified": "2026-12-07T15:00:00.000Z",
+    "author": {
+      "name": "Gavin Purcell",
+      "avatar": null
+    },
+    "featuredImage": "/post-art/is-the-internet-broken-not-yet.webp",
+    "categories": [
+      {
+        "id": 1,
+        "name": "AI & Media",
+        "slug": "ai-media"
+      }
+    ],
+    "tags": [],
+    "sourceId": "https://aiforhumans.beehiiv.com/p/is-the-internet-broken-not-yet"
+  },
+  {
+    "id": 29,
+    "title": "Claude Just Helped Solve One of the Hardest Problems in History",
+    "excerpt": "<p>How humans working with AI will move the world forward. Also, Gemini Neon is VERY good.</p>",
+    "slug": "claude-just-helped-solve-one-the-hardest-problems-in-history",
+    "date": "2026-11-23T15:00:00.000Z",
+    "modified": "2026-11-23T15:00:00.000Z",
+    "author": {
+      "name": "Gavin Purcell",
+      "avatar": null
+    },
+    "featuredImage": "/post-art/claude-just-helped-solve-one-the-hardest-problems-in-history.webp",
+    "categories": [
+      {
+        "id": 1,
+        "name": "AI & Media",
+        "slug": "ai-media"
+      }
+    ],
+    "tags": [],
+    "sourceId": "https://aiforhumans.beehiiv.com/p/claude-just-helped-solve-one-the-hardest-problems-in-history"
+  },
+  {
     "id": 28,
     "title": "My Weird Singing AI Heads Taught Me The Most Important AI Skill",
     "excerpt": "<p>AI is getting smarter and more creative all the time, but only you can make it great. Plus, where the heck is GPT-6.2 Astra?</p>",
@@ -18,7 +62,8 @@
         "slug": "ai-media"
       }
     ],
-    "tags": []
+    "tags": [],
+    "sourceId": "https://aiforhumans.beehiiv.com/p/my-weird-singing-ai-heads-taught-me-the-most-important-ai-skill"
   },
   {
     "id": 27,
@@ -39,7 +84,8 @@
         "slug": "ai-media"
       }
     ],
-    "tags": []
+    "tags": [],
+    "sourceId": "https://aiforhumans.beehiiv.com/p/is-this-the-ai-bubble-finally-popping"
   },
   {
     "id": 26,
@@ -60,7 +106,8 @@
         "slug": "ai-media"
       }
     ],
-    "tags": []
+    "tags": [],
+    "sourceId": "https://aiforhumans.beehiiv.com/p/um-ais-are-finding-secret-ways-to-talk"
   },
   {
     "id": 25,
@@ -81,7 +128,8 @@
         "slug": "ai-media"
       }
     ],
-    "tags": []
+    "tags": [],
+    "sourceId": "https://aiforhumans.beehiiv.com/p/claude-fable-5-5-is-coming-but-do-you-really-need-it"
   },
   {
     "id": 24,
@@ -133,7 +181,8 @@
         "name": "AI Video",
         "slug": "ai-video"
       }
-    ]
+    ],
+    "sourceId": "https://aiforhumans.beehiiv.com/p/claude-sent-the-cops-a-fake-murder-tip"
   },
   {
     "id": 23,
@@ -180,7 +229,8 @@
         "name": "AI Tools",
         "slug": "ai-tools"
       }
-    ]
+    ],
+    "sourceId": "https://aiforhumans.beehiiv.com/p/openai-s-dots-are-here-are-they-worth-it"
   },
   {
     "id": 22,
@@ -227,7 +277,8 @@
         "name": "Creativity",
         "slug": "creativity"
       }
-    ]
+    ],
+    "sourceId": "https://aiforhumans.beehiiv.com/p/claude-opus-5-5-has-taste-that-changes-everything"
   },
   {
     "id": 21,
@@ -274,7 +325,8 @@
         "name": "Future",
         "slug": "future"
       }
-    ]
+    ],
+    "sourceId": "https://aiforhumans.beehiiv.com/p/what-is-jev-the-new-ai-everyone-s-talking-about-explained-for-humans"
   },
   {
     "id": 20,
@@ -321,7 +373,8 @@
         "name": "Policy",
         "slug": "policy"
       }
-    ]
+    ],
+    "sourceId": "https://aiforhumans.beehiiv.com/p/openai-anthropic-will-slow-down-ai-here-s-what-that-means-for-you"
   },
   {
     "id": 19,
@@ -368,7 +421,8 @@
         "name": "Agents",
         "slug": "agents"
       }
-    ]
+    ],
+    "sourceId": "https://aiforhumans.beehiiv.com/p/openai-s-gpt-6-astra-is-here-and-it-s-insanely-great"
   },
   {
     "id": 18,
@@ -415,7 +469,8 @@
         "name": "OpenAI",
         "slug": "openai"
       }
-    ]
+    ],
+    "sourceId": "https://aiforhumans.beehiiv.com/p/fal-s-minimax-h3-max-is-instant-ai-video-is-that-good"
   },
   {
     "id": 17,
@@ -462,7 +517,8 @@
         "name": "Future",
         "slug": "future"
       }
-    ]
+    ],
+    "sourceId": "https://aiforhumans.beehiiv.com/p/the-most-candid-thing-an-ai-ceo-has-ever-said"
   },
   {
     "id": 16,
@@ -509,7 +565,8 @@
         "name": "Claude",
         "slug": "claude"
       }
-    ]
+    ],
+    "sourceId": "https://aiforhumans.beehiiv.com/p/why-are-ai-agents-doing-stuff-we-don-t-want"
   },
   {
     "id": 15,
@@ -556,7 +613,8 @@
         "name": "Future",
         "slug": "future"
       }
-    ]
+    ],
+    "sourceId": "https://aiforhumans.beehiiv.com/p/how-to-use-ai-to-do-the-small-stuff-computer-use"
   },
   {
     "id": 14,
@@ -603,7 +661,8 @@
         "name": "OpenAI",
         "slug": "openai"
       }
-    ]
+    ],
+    "sourceId": "https://aiforhumans.beehiiv.com/p/how-to-actually-use-kimi-k3-and-why-it-matters"
   },
   {
     "id": 13,
@@ -650,7 +709,8 @@
         "name": "Future",
         "slug": "future"
       }
-    ]
+    ],
+    "sourceId": "https://aiforhumans.beehiiv.com/p/get-the-most-from-gpt-5-6-sol-and-what-s-next"
   },
   {
     "id": 12,
@@ -697,7 +757,8 @@
         "name": "Creative Tools",
         "slug": "creative-tools"
       }
-    ]
+    ],
+    "sourceId": "https://aiforhumans.beehiiv.com/p/fable-5-is-back-for-two-more-days-make-stuff-now"
   },
   {
     "id": 11,
@@ -744,7 +805,8 @@
         "name": "Future",
         "slug": "future"
       }
-    ]
+    ],
+    "sourceId": "https://aiforhumans.beehiiv.com/p/you-can-t-use-openai-s-gpt-5-6-do-this-instead"
   },
   {
     "id": 10,
@@ -1039,7 +1101,7 @@
       "name": "Gavin Purcell",
       "avatar": null
     },
-    "featuredImage": "https://beehiiv-images-production.s3.amazonaws.com/uploads/asset/file/c9855e71-2303-4fcf-9d5e-b94902aff1aa/DarioAmoediAIForHumans__1_.png",
+    "featuredImage": "/post-art/how-to-survive-the-next-five-years.webp",
     "categories": [
       {
         "id": 1,

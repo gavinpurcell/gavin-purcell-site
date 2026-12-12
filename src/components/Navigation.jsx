@@ -1,13 +1,14 @@
-import { useEffect, useState } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { useEffect, useRef, useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import './Navigation.css';
 
 const navLinks = [
-  { href: '/about', label: 'About', hash: false },
-  { href: '/work', label: 'Work', hash: false },
-  { href: '#aifh', label: 'AI For Humans', hash: true },
-  { href: '/blog', label: 'Writing', hash: false },
-  { href: '#contact', label: 'Get in touch', cta: true, hash: true },
+  { href: '/about', label: 'About' },
+  { href: '/work', label: 'Work' },
+  { href: '/speaking', label: 'Speaking' },
+  { href: '/#aifh', label: 'AI For Humans' },
+  { href: '/blog', label: 'Writing' },
+  { href: '/contact', label: 'Get in touch', cta: true },
 ];
 
 export default function Navigation() {
@@ -15,7 +16,7 @@ export default function Navigation() {
   const [overHero, setOverHero] = useState(true);
   const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
-  const navigate = useNavigate();
+  const menuButton = useRef(null);
   const isHomePage = location.pathname === '/';
 
   // Over the blue hero the nav is white type on nothing; past it, blue on paper.
@@ -34,56 +35,61 @@ export default function Navigation() {
     return () => window.removeEventListener('scroll', onScroll);
   }, [isHomePage]);
 
-  const closeMobileMenu = () => setMobileMenuOpen(false);
-
-  const handleLogoClick = (e) => {
-    e.preventDefault();
-    closeMobileMenu();
-    navigate('/');
-    setTimeout(() => window.scrollTo({ top: 0, behavior: 'smooth' }), 100);
+  const followLink = (event) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    setMobileMenuOpen(false);
+    // ScrollToTop handles route changes. Selecting the current link again
+    // should also bring its destination back into view.
+    const { pathname, hash } = event.currentTarget;
+    if (location.pathname !== pathname || location.hash !== hash) return;
+    if (hash) document.getElementById(hash.slice(1))?.scrollIntoView();
+    else window.scrollTo({ top: 0 });
   };
 
-  const handleHashNavigation = (e, href) => {
-    e.preventDefault();
-    closeMobileMenu();
-    const go = () => document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' });
-    if (!isHomePage) {
-      navigate('/');
-      setTimeout(go, 150);
-    } else {
-      go();
-    }
-  };
-
-  const renderLink = (link, className) =>
-    link.hash ? (
-      <a key={link.href} href={`/${link.href}`} onClick={(e) => handleHashNavigation(e, link.href)} className={className}>
-        {link.label}
-      </a>
-    ) : (
-      <Link key={link.href} to={link.href} onClick={closeMobileMenu} className={className}>
-        {link.label}
-      </Link>
-    );
+  const renderLink = (link, className) => (
+    <Link
+      key={link.href}
+      to={link.href}
+      onClick={followLink}
+      aria-current={location.pathname === link.href ? 'page' : undefined}
+      className={className}
+    >
+      {link.label}
+    </Link>
+  );
 
   const onBlue = isHomePage && overHero && !mobileMenuOpen;
 
   return (
-    <nav className={`nav ${onBlue ? 'nav-on-blue' : 'nav-on-paper'} ${onBlue && scrolled ? 'nav-solid' : ''} ${mobileMenuOpen ? 'nav-open' : ''}`}>
+    <nav
+      aria-label="Main"
+      className={`nav ${onBlue ? 'nav-on-blue' : 'nav-on-paper'} ${onBlue && scrolled ? 'nav-solid' : ''} ${mobileMenuOpen ? 'nav-open' : ''}`}
+      onKeyDown={(event) => {
+        if (event.key === 'Escape' && mobileMenuOpen) {
+          setMobileMenuOpen(false);
+          menuButton.current?.focus();
+        }
+      }}
+      onBlur={(event) => {
+        if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setMobileMenuOpen(false);
+      }}
+    >
       <div className="nav-container">
-        <a href="/" onClick={handleLogoClick} className="nav-logo">
+        <Link to="/" onClick={followLink} className="nav-logo">
           Gavin Purcell
-        </a>
+        </Link>
 
         <div className="nav-links nav-links-desktop">
           {navLinks.map((link) => renderLink(link, `nav-link ${link.cta ? 'nav-link-cta' : ''}`))}
         </div>
 
         <button
+          ref={menuButton}
+          type="button"
           className="nav-toggle"
           onClick={() => setMobileMenuOpen((open) => !open)}
           aria-expanded={mobileMenuOpen}
-          aria-controls="mobile-menu"
+          aria-controls={mobileMenuOpen ? 'mobile-menu' : undefined}
         >
           {mobileMenuOpen ? 'Close' : 'Menu'}
         </button>

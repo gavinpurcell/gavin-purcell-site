@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/sync-beehiiv.mjs && node scripts/fetch-latest-episode.mjs && vite build && node scripts/build-sitemap.mjs && node scripts/prerender.mjs",
+    "build": "node scripts/fetch-latest-episode.mjs && vite build && node scripts/build-sitemap.mjs && node scripts/prerender.mjs",
     "build:spa": "vite build",
     "lint": "eslint .",
     "preview": "vite preview",
@@ -33,6 +33,7 @@
     "globals": "^16.5.0",
     "puppeteer": "^25.3.0",
     "puppeteer-core": "^25.3.0",
+    "sanitize-html": "^2.18.2",
     "sharp": "^0.35.3",
     "vite": "^7.2.4"
   }

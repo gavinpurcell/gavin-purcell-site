@@ -1,8 +1,12 @@
 import { Helmet } from 'react-helmet-async';
+import { Link, useSearchParams } from 'react-router-dom';
 import IntakeForm from './IntakeForm';
 import './Page.css';
 
 export default function ContactPage() {
+  const [params] = useSearchParams();
+  const speaking = params.get('interest') === 'speaking';
+
   return (
     <main id="main" className="page">
       <Helmet>
@@ -20,19 +24,20 @@ export default function ContactPage() {
         <hr className="page-rule" />
 
         <p className="page-lede">
-          The fastest way to reach me about work is the form below. It goes straight to my
-          inbox and tells me enough to give you a useful answer instead of a scheduling email.
+          {speaking
+            ? 'Tell me your event date, location and who’s in the room. I’ll get back to you about availability and fees.'
+            : 'The form below goes straight to my inbox. Tell me a little about your project so I can give you a useful answer.'}
         </p>
 
         <div className="page-body">
           <div className="page-card">
-            <h2>Start a project</h2>
+            <h2>{speaking ? 'Check availability' : 'Start a project'}</h2>
             <p>
-              Tell me what you are trying to do, who is on the team, and a rough budget range.
-              This is the right path for consulting, workshops, fractional engagements, and
-              keynote inquiries.
+              {speaking
+                ? 'What would you like the audience to leave knowing how to do? A rough idea is plenty.'
+                : 'Tell me what you’re trying to do, who’s on the team and your rough budget. If you’re still figuring out the budget, choose “Not sure yet.”'}
             </p>
-            <IntakeForm />
+            <IntakeForm speaking={speaking} />
           </div>
 
           <h2>Email</h2>
@@ -55,8 +60,8 @@ export default function ContactPage() {
               real tools on their own real projects, not a lecture.
             </li>
             <li>
-              <strong>Keynotes and panels.</strong> Talks on where AI is taking media and what
-              creative people should do about it.
+              <strong>Keynotes and panels.</strong> Talks on how AI is changing media and what
+              creative teams can do with it. <Link to="/speaking">See my talks and speaker bio</Link>.
             </li>
             <li>
               <strong>Press and interviews.</strong> Commentary on AI, media, and the creative

@@ -68,11 +68,5 @@
         }
       ]
     }
-  ],
-  "crons": [
-    {
-      "path": "/api/check-newsletter",
-      "schedule": "30 16 * * *"
-    }
   ]
 }

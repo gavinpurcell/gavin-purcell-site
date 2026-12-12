@@ -7,6 +7,7 @@ const columns = [
     links: [
       { label: 'About', to: '/about' },
       { label: 'Work', to: '/work' },
+      { label: 'Speaking', to: '/speaking' },
       { label: 'Writing', to: '/blog' },
       { label: 'Work with me', href: '/#consulting' },
       { label: 'Contact', to: '/contact' },

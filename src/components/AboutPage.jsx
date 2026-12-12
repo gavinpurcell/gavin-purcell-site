@@ -10,6 +10,7 @@ function AboutPortrait() {
   return (
     <div onPointerEnter={(e) => e.pointerType === 'mouse' && setActive(true)} onPointerLeave={() => setActive(false)}>
       <DitherPlate
+        priority
         image="/gavin-photo.webp"
         alt="Gavin Purcell, smiling, in a grey jacket at a TV panel."
         aspect="6 / 5"
@@ -55,8 +56,8 @@ export default function AboutPage() {
             a company for three to six months and build the AI workflows their teams will
             genuinely use, rather than handing over a deck and disappearing. The work usually
             starts with a hands-on workshop, moves into rebuilding one or two real production
-            processes, and ends with a team that no longer needs me. I also deliver keynotes on
-            where AI is taking media and what creative people should do about it.
+            processes, and ends with a team that no longer needs me. I also give{' '}
+            <Link to="/speaking">AI keynotes for media and entertainment teams</Link>.
           </p>
           <p>
             Alongside the advisory work, I co-host <strong>AI For Humans</strong> with Kevin

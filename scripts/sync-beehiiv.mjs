@@ -1,19 +1,6 @@
-// Pulls new AI For Humans newsletters from the Beehiiv RSS feed into the site's
-// writing section. Runs at the start of every build, so a deploy always carries
-// the latest issue. Run it by hand (`npm run sync`) and commit the result to
-// keep a post in the repo for good.
-//
-// For each feed item that is not already a post it writes:
-//   src/content/posts/<slug>.html   the cleaned body
-//   public/post-art/<slug>.webp     the header art, self-hosted (the dither
-//                                   plates read pixels, so it must be same-origin)
-// and prepends an entry to src/content/posts.json.
-//
-// A post is "already there" if any existing post shares its publish day. The
-// older posts were ported by hand under different slugs, so slug alone would
-// re-import them.
-//
-// It must never break a build: any failure logs and leaves the posts as they are.
+// The scheduled job archives new issues in Git before Vercel deploys them.
+// It can be run locally with npm run sync. A normal build uses only saved posts.
+import sanitizeHtml from 'sanitize-html';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 
@@ -119,12 +106,61 @@ export function cleanBody(html) {
   s = s.replace(/<a>([\s\S]*?)<\/a>/g, '$1');
   s = s.replace(/<p>\s*(?:<br>\s*)*<\/p>/g, '').replace(/<(h2|h3)>\s*<\/\1>/g, '');
   s = s.replace(/>\s*</g, '>\n<').replace(/\n{2,}/g, '\n').trim();
-  return s + '\n';
+  // Treat the feed as external input. The formatter above is for layout,
+  // not a trust boundary. Strip unsafe protocols and unapproved attributes.
+  return sanitizeHtml(s, {
+    allowedTags: [...KEEP, 'div', 'iframe'],
+    allowedAttributes: {
+      a: ['href', 'target', 'rel'], p: ['class'], div: ['class'],
+      img: ['src', 'alt', 'loading'],
+      iframe: ['src', 'title', 'loading', 'allow', 'allowfullscreen'],
+    },
+    allowedSchemes: ['http', 'https', 'mailto'],
+    allowedSchemesByTag: { img: ['https'], iframe: ['https'] },
+    allowedIframeHostnames: ['www.youtube-nocookie.com'],
+    allowProtocolRelative: false,
+  }) + '\n';
+}
+
+export function identifyIssue(item) {
+  const link = field(item, 'link');
+  const slug = link.match(/^https:\/\/aiforhumans\.beehiiv\.com\/p\/([a-z0-9][a-z0-9-]*)\/?(?:[?#].*)?$/)?.[1];
+  const sourceId = field(item, 'guid') || link;
+  if (!slug || !field(item, 'title')) throw new Error('Missing newsletter slug or title');
+  return { slug, sourceId, date: new Date(field(item, 'pubDate')).toISOString() };
+}
+
+function isFeedImage(url) {
+  const { protocol, hostname } = new URL(url);
+  return protocol === 'https:' && ['media.beehiiv.com', 'beehiiv-images-production.s3.amazonaws.com'].includes(hostname);
+}
+
+async function prepareBody(body, posts) {
+  // Reuse local copies when the email links to an earlier issue.
+  const paths = new Map(posts.map((p) => [p.sourceId || 'https://aiforhumans.beehiiv.com/p/' + p.slug, p.slug]));
+  body = body.replace(/<a href="(https:\/\/aiforhumans\.beehiiv\.com\/p\/[a-z0-9-]+)"[^>]*>/g,
+    (tag, link) => paths.has(link) ? '<a href="/blog/' + paths.get(link) + '">' : tag);
+
+  for (const [tag, src] of body.matchAll(/<img src="([^"]+)"[^>]*>/g)) {
+    try {
+      const url = decode(src);
+      if (!isFeedImage(url)) continue;
+      const { default: sharp } = await import('sharp');
+      const res = await fetch(url, { signal: AbortSignal.timeout(12000), redirect: 'error' });
+      if (!res.ok) continue;
+      const { width, height } = await sharp(Buffer.from(await res.arrayBuffer())).metadata();
+      if (width && height) body = body.replace(tag, tag.replace('<img ', '<img width="' + width + '" height="' + height + '" '));
+    } catch {
+      console.warn('[beehiiv] unable to measure an inline image');
+    }
+  }
+  return body;
 }
 
 async function saveArt(url, slug) {
   const { default: sharp } = await import('sharp');
-  const res = await fetch(url);
+  if (!isFeedImage(url)) throw new Error('unrecognized header image host');
+  const res = await fetch(url, { signal: AbortSignal.timeout(20000), redirect: 'error' });
   if (!res.ok) throw new Error(`header art ${res.status}`);
   mkdirSync(ART, { recursive: true });
   await sharp(Buffer.from(await res.arrayBuffer()))
@@ -135,7 +171,7 @@ async function saveArt(url, slug) {
 }
 
 async function main() {
-  const res = await fetch(FEED, { headers: { 'user-agent': 'site-build-sync/1.0' } });
+  const res = await fetch(FEED, { signal: AbortSignal.timeout(30000), headers: { 'user-agent': 'site-build-sync/1.0' } });
   if (!res.ok) throw new Error(`feed responded ${res.status}`);
   const xml = await res.text();
   const items = [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].map((m) => m[1]);
@@ -143,24 +179,17 @@ async function main() {
 
   const posts = JSON.parse(readFileSync(POSTS_JSON, 'utf8'));
   const day = (iso) => iso.slice(0, 10);
-  const haveDays = new Set(posts.map((p) => day(p.date)));
+  const haveSources = new Set(posts.map((p) => p.sourceId).filter(Boolean));
   const haveSlugs = new Set(posts.map((p) => p.slug));
   let nextId = Math.max(...posts.map((p) => p.id)) + 1;
   const added = [];
 
   // Oldest first, so ids climb with time.
   for (const item of items.reverse()) {
-    const date = new Date(field(item, 'pubDate'));
-    const slug = (field(item, 'link').match(/\/p\/([^/?#]+)/) || [])[1];
-    if (!slug || Number.isNaN(date.getTime())) continue;
-    const iso = date.toISOString();
-    if (haveSlugs.has(slug) || haveDays.has(day(iso))) continue;
-
-    const body = cleanBody(field(item, 'content:encoded'));
-    if (body.length < 800) {
-      console.warn(`[beehiiv] skipped ${slug}: body came out suspiciously short (${body.length} chars)`);
-      continue;
-    }
+    const { slug, sourceId, date: iso } = identifyIssue(item);
+    if (haveSlugs.has(slug) || haveSources.has(sourceId)) continue;
+    const body = await prepareBody(cleanBody(field(item, 'content:encoded')), [...posts, ...added]);
+    if (body.length < 800) throw new Error('Incomplete body for ' + slug);
 
     let featuredImage = null;
     const art = (item.match(/<enclosure[^>]*url="([^"]+)"/) || [])[1];
@@ -178,6 +207,7 @@ async function main() {
       title: decode(field(item, 'title')),
       excerpt: `<p>${escapeText(decode(field(item, 'description')))}</p>`,
       slug,
+      sourceId,
       date: iso,
       modified: iso,
       author: { name: 'Gavin Purcell', avatar: null },
@@ -185,7 +215,8 @@ async function main() {
       categories: [{ id: 1, name: 'AI & Media', slug: 'ai-media' }],
       tags: [],
     });
-    haveDays.add(day(iso));
+    haveSlugs.add(slug);
+    haveSources.add(sourceId);
   }
 
   if (!added.length) {
@@ -199,9 +230,5 @@ async function main() {
 
 // Only sync when run as a script; the tests import cleanBody() from this file.
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href && existsSync(POSTS_JSON)) {
-  try {
-    await main();
-  } catch (err) {
-    console.warn(`[beehiiv] sync skipped: ${err.message}`);
-  }
+  await main();
 }

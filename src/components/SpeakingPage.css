@@ -1,0 +1,57 @@
+.speaking .page-title {
+  font-size: clamp(2.6rem, 7vw, 8rem);
+}
+
+.speaking .page-lede {
+  margin-bottom: clamp(24px, 3vw, 40px);
+  font-size: clamp(1.45rem, 2.35vw, 2.5rem);
+  line-height: 1.16;
+}
+
+.speaking .page-head p:last-child {
+  margin: 0;
+}
+
+.speaking-sample {
+  position: relative;
+}
+
+.speaking-sample a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.speaking-caption,
+.speaking-downloads {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+
+.speaking-caption {
+  justify-content: space-between;
+  align-items: baseline;
+  padding-top: 12px;
+}
+
+.speaking-caption a {
+  color: inherit;
+  font-size: 1rem;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.speaking-caption span {
+  font: 500 0.88rem var(--font-mono);
+}
+
+.speaking .page-body h3 {
+  margin: 0 0 14px;
+}
+
+@media (max-width: 899px) {
+  .speaking .page-title {
+    font-size: clamp(2.3rem, 13vw, 6rem);
+  }
+}

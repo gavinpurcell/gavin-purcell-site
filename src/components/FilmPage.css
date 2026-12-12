@@ -1,0 +1,20 @@
+.film .page-title { font-size: clamp(2.8rem, 7.4vw, 7.5rem); }
+.film .page-lede { max-width: 60ch; }
+.page-film iframe, .film-row img {
+  width: 100%;
+  height: auto;
+  display: block;
+  aspect-ratio: 16 / 9;
+  background: var(--blue-wash);
+  border: 0;
+}
+.page-film { max-width: 1080px; }
+.page-film p { margin: 12px 0; font-family: var(--font-mono); }
+.page-film a { text-decoration: underline; text-underline-offset: 3px; }
+.film .page-body h2[id] { scroll-margin-top: 90px; }
+.page-body .chapter-list { list-style: none; padding-left: 0; }
+.chapter-list a { display: grid; gap: 12px; grid-template-columns: 5ch 1fr; }
+.chapter-list span { font-family: var(--font-mono); font-size: .95em; }
+.film-transcript summary { font-size: 1.15rem; font-weight: 650; cursor: pointer; margin-bottom: 18px; }
+.film-transcript .transcript-note { font-size: .95rem; font-style: italic; }
+.film-row a { display: block; }

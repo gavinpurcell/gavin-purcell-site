@@ -8,7 +8,13 @@ main {
   flex: 1;
 }
 
-/* Holds the page open while a route chunk loads, so the footer does not jump up. */
-.route-loading {
-  min-height: 100svh;
+.plate-meta .case-link {
+  display: inline-block;
+  margin-top: 1em;
+  font-family: var(--font-mono);
+  font-size: .95rem;
+  font-weight: 600;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }

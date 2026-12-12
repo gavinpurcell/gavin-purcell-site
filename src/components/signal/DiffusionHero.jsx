@@ -35,13 +35,17 @@ export default function DiffusionHero() {
     const range = rangeRef.current;
     const hint = hintRef.current;
     let manualStep = null; // set once someone grabs the scrubber
-    if (!section || !canvas) return undefined;
+    if (!section || !canvas || !content || !statement) return undefined;
 
     const ctx = canvas.getContext('2d');
+    if (!ctx) return undefined;
+    const nav = document.querySelector('.nav-container');
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const coarsePointer = window.matchMedia('(pointer: coarse)').matches;
 
-    let grid = null; // { cols, rows, cell, target, local, image, u32, off, offCtx }
+    let grid = null;
+    let visible = false;
+    let needsBuild = true;
     let portrait = null;
     let start = 0;
     let raf = 0;
@@ -56,66 +60,42 @@ export default function DiffusionHero() {
     function build() {
       const W = section.clientWidth;
       const H = section.clientHeight;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      // Restrict every frame, including the opening static and pointer
+      // trails, to the room left by the actual nav and text after wrapping.
+      const stacked = window.matchMedia(STACKED_QUERY).matches;
+      const top = (nav?.offsetHeight || 68) + 6;
+      const bottom = stacked ? content.offsetTop + statement.offsetTop - 8 : H;
+      const left = stacked ? 0 : content.offsetLeft + 16 + Math.max(
+        ...Array.from(content.children, (el) => el.offsetLeft + Math.max(el.offsetWidth, el.scrollWidth))
+      );
+      const width = Math.max(1, W - left);
+      const height = Math.max(1, bottom - top);
       const cell = Math.max(3, Math.round(W / 330));
-      const cols = Math.ceil(W / cell);
-      const rows = Math.ceil(H / cell);
+      const cols = Math.ceil(width / cell);
+      const rows = Math.ceil(height / cell);
 
-      canvas.width = Math.round(W * dpr);
-      canvas.height = Math.round(H * dpr);
-      canvas.style.width = `${W}px`;
-      canvas.style.height = `${H}px`;
+      // The portrait consists of small square cells. Let CSS scale the grid
+      // directly instead of copying it into a full-screen Retina buffer.
+      canvas.width = cols;
+      canvas.height = rows;
+      canvas.style.left = `${left}px`;
+      canvas.style.top = `${top}px`;
+      canvas.style.width = `${cols * cell}px`;
+      canvas.style.height = `${rows * cell}px`;
 
-      const off = document.createElement('canvas');
-      off.width = cols;
-      off.height = rows;
-      const offCtx = off.getContext('2d');
-      const image = offCtx.createImageData(cols, rows);
+      const image = ctx.createImageData(cols, rows);
       const target = new Uint8Array(cols * rows);
 
       if (portrait) {
-        // Wide: tall portrait on the right, cropped by the bottom edge.
-        // Stacked (upright phone): the portrait gets exactly the room between
-        // the nav and the statement, measured from the real layout, so the
-        // type can never land on the face no matter the viewport height.
-        let bw;
-        let bh;
-        let bx;
-        let by;
-        if (!window.matchMedia(STACKED_QUERY).matches) {
-          bh = H * 0.9;
-          bw = bh / PORTRAIT_RATIO;
-          if (W < 900 && content) {
-            // A phone on its side: keep the portrait clear of the type column.
-            let textRight = 0;
-            for (const el of content.children) {
-              textRight = Math.max(textRight, el.offsetLeft + el.offsetWidth);
-            }
-            const room = W - W * 0.03 - textRight - 16;
-            if (bw > room) {
-              bw = Math.max(0, room);
-              bh = bw * PORTRAIT_RATIO;
-            }
-          }
-          bx = W - bw - W * 0.03;
-          by = H - bh;
-        } else {
-          const navH = document.querySelector('.nav')?.offsetHeight || 68;
-          // offsetTop ignores the pre-resolve translateY on the statement.
-          const textTop = content && statement ? content.offsetTop + statement.offsetTop : H * 0.6;
-          const top = navH + 6;
-          const bottom = textTop - 4;
-          bh = Math.max(120, bottom - top);
-          bw = bh / PORTRAIT_RATIO;
-          if (bw > W * 1.05) {
-            bw = W * 1.05;
-            bh = bw * PORTRAIT_RATIO;
-          }
-          bx = (W - bw) / 2;
-          by = bottom - bh;
-        }
-        const pc = Math.round(bw / cell);
-        const pr = Math.round(bh / cell);
+        const inset = stacked ? 0 : W * 0.03;
+        const maxHeight = stacked ? height : Math.min(height, H * 0.9);
+        const maxWidth = stacked ? W * 1.05 : Math.max(1, width - inset);
+        const bw = Math.min(maxWidth, maxHeight / PORTRAIT_RATIO);
+        const bh = bw * PORTRAIT_RATIO;
+        const bx = stacked ? (width - bw) / 2 : width - bw - inset;
+        const by = height - bh;
+        const pc = Math.max(1, Math.round(bw / cell));
+        const pr = Math.max(1, Math.round(bh / cell));
         const ox = Math.round(bx / cell);
         const oy = Math.round(by / cell);
         const luma = sampleLuma(portrait, pc, pr, { focusY: 0.3, floor: 0.1 });
@@ -136,18 +116,19 @@ export default function DiffusionHero() {
         cols,
         rows,
         cell,
-        dpr,
         target,
         local: new Float32Array(cols * rows),
         localActive: false,
         image,
         u32: new Uint32Array(image.data.buffer),
-        off,
-        offCtx,
       };
     }
 
-    function render(step, globalNoise, seed) {
+    function render(globalNoise, seed) {
+      // A sampler step spans several refreshes, especially on 120 Hz screens.
+      if (!grid.localActive && grid.seed === seed && grid.noise === globalNoise) return;
+      grid.seed = seed;
+      grid.noise = globalNoise;
       const { cols, rows, target, local, u32 } = grid;
       const block = globalNoise > 0 ? Math.max(1, Math.round(1 + globalNoise ** 1.5 * 9)) : 1;
       let anyLocal = false;
@@ -177,16 +158,16 @@ export default function DiffusionHero() {
         }
       }
       grid.localActive = anyLocal;
-      grid.offCtx.putImageData(grid.image, 0, 0);
-      ctx.imageSmoothingEnabled = false;
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ctx.drawImage(grid.off, 0, 0, cols * grid.cell * grid.dpr, rows * grid.cell * grid.dpr);
-      return step;
+      ctx.putImageData(grid.image, 0, 0);
     }
 
     function tick(now) {
       raf = 0;
-      if (!grid) return;
+      if (!visible) return;
+      if (needsBuild) {
+        build();
+        needsBuild = false;
+      }
       frame += 1;
       const elapsed = now - start;
       const progress = still ? 1 : Math.min(1, Math.max(0, (elapsed - 200) / SAMPLE_MS));
@@ -197,23 +178,25 @@ export default function DiffusionHero() {
       const sampleNoise = sampling ? (1 - step / STEPS) ** 1.3 : 0;
       const noise = Math.max(sampleNoise, scrollNoise);
       const seed = sampling && sampleNoise >= scrollNoise ? step + 1 : 1000 + Math.round(scrollNoise * 40);
-      render(step, noise, seed);
-
-      if (step >= STEPS * 0.55 || manualStep !== null) section.dataset.resolved = 'true';
+      render(noise, seed);
       setCaption(`Step ${step} of ${STEPS}`);
       if (range && manualStep === null) range.value = String(step);
       if (autoSampling || grid.localActive) raf = requestAnimationFrame(tick);
     }
 
     const kick = () => {
-      if (!raf) raf = requestAnimationFrame(tick);
+      if (!raf && visible) raf = requestAnimationFrame(tick);
     };
 
     function stir(clientX, clientY, strength = 0.95) {
-      if (!grid || still) return;
-      const rect = section.getBoundingClientRect();
+      if (!grid || !visible || still) return;
+      const rect = canvas.getBoundingClientRect();
       const px = clientX - rect.left;
       const py = clientY - rect.top;
+      if (px < 0 || px > rect.width || py < 0 || py > rect.height) {
+        lastPoint = null;
+        return;
+      }
       const radius = Math.max(56, rect.width * 0.06);
       const from = lastPoint || { x: px, y: py };
       const dist = Math.hypot(px - from.x, py - from.y);
@@ -257,6 +240,7 @@ export default function DiffusionHero() {
     };
 
     const onScroll = () => {
+      if (!visible) return;
       const h = section.clientHeight || 1;
       const t = Math.min(1, Math.max(0, window.scrollY / (h * 0.85)));
       const next = still ? 0 : Math.round(t ** 1.4 * 40) / 40;
@@ -266,31 +250,38 @@ export default function DiffusionHero() {
       }
     };
 
-    let resizeTimer = 0;
-    const ro = new ResizeObserver(() => {
-      clearTimeout(resizeTimer);
-      resizeTimer = window.setTimeout(() => {
-        build();
+    const rebuild = () => {
+      needsBuild = true;
+      kick();
+    };
+    const ro = new ResizeObserver(rebuild);
+    const io = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      if (visible) {
+        onScroll();
         kick();
-      }, 120);
+      } else {
+        cancelAnimationFrame(raf);
+        raf = 0;
+        lastPoint = null;
+      }
     });
 
     let cancelled = false;
-    build();
     start = performance.now();
-    kick();
     loadImage(PORTRAIT)
       .then((img) => {
         if (cancelled) return;
         portrait = img;
-        build();
-        kick();
+        rebuild();
       })
       .catch(() => {});
 
+    io.observe(section);
     ro.observe(section);
-    // The type reflows when Mona Sans lands; the portrait has to follow it.
-    if (statement) ro.observe(statement);
+    if (nav) ro.observe(nav);
+    // Font loading can change the text width without resizing the hero.
+    for (const child of content.children) ro.observe(child);
     section.addEventListener('pointermove', onMove);
     section.addEventListener('pointerleave', onLeave);
     section.addEventListener('pointerdown', onDown);
@@ -306,7 +297,7 @@ export default function DiffusionHero() {
       range?.removeEventListener('input', onScrub);
       cancelled = true;
       cancelAnimationFrame(raf);
-      clearTimeout(resizeTimer);
+      io.disconnect();
       ro.disconnect();
       section.removeEventListener('pointermove', onMove);
       section.removeEventListener('pointerleave', onLeave);
@@ -336,7 +327,7 @@ export default function DiffusionHero() {
           <Link to="/work" className="btn btn-ghost">See the work</Link>
         </div>
       </div>
-      <div className="sampler">
+      <div data-md-skip="" className="sampler">
         <label htmlFor="sampler-step" className="sampler-label">
           <span>Denoising</span>
           <span ref={captionRef}>Step 0 of {STEPS}</span>

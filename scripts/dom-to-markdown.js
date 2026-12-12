@@ -6,7 +6,24 @@
 // it inside the page with no access to this module's scope.
 export function domToMarkdownSource() {
   return function domToMarkdown(canonical) {
-    const BLOCK_SKIP = new Set(['SCRIPT', 'STYLE', 'NOSCRIPT', 'NAV', 'FOOTER', 'SVG', 'IFRAME', 'BUTTON', 'FORM']);
+    const BLOCK_SKIP = new Set(['SCRIPT', 'STYLE', 'NOSCRIPT', 'NAV', 'FOOTER', 'SVG', 'BUTTON', 'FORM']);
+
+    function link(el, label) {
+      const href = el.getAttribute('href');
+      label = el.getAttribute('aria-label') || label;
+      if (!label.trim()) return '';
+      return href ? `[${label.trim()}](${new URL(href, canonical).href})` : label;
+    }
+
+    function videoLink(el) {
+      const src = el.getAttribute('src') || '';
+      const id = src.match(/youtube(?:-nocookie)?\.com\/embed\/([\w-]{11})/)?.[1];
+      if (!id) return '';
+      const url = `https://www.youtube.com/watch?v=${id}`;
+      // Film pages already include an explicit watch link beneath the player.
+      if (el.parentElement.querySelector(`a[href="${url}"]`)) return '';
+      return `[${el.title || 'Watch on YouTube'}](${url})`;
+    }
 
     const inline = (node) => {
       let out = '';
@@ -22,13 +39,15 @@ export function domToMarkdownSource() {
         const disclosure = c.tagName === 'BUTTON' && c.hasAttribute('aria-expanded');
         if (BLOCK_SKIP.has(c.tagName) && !disclosure) return;
         const text = inline(c);
+        // CSS separates these pairs visually (date/title, title/runtime).
+        if (out && !/\s$/.test(out) && ['SPAN', 'CITE', 'A'].includes(c.tagName)) out += ' ';
         switch (c.tagName) {
-          case 'A': {
-            const href = c.getAttribute('href') || '';
-            if (!text.trim()) break;
-            out += href ? `[${text.trim()}](${new URL(href, canonical).href})` : text;
+          case 'A':
+            out += link(c, text);
             break;
-          }
+          case 'IFRAME':
+            out += videoLink(c);
+            break;
           case 'STRONG':
           case 'B':
             if (text.trim()) out += `**${text.trim()}**`;
@@ -45,7 +64,8 @@ export function domToMarkdownSource() {
             break;
           case 'IMG': {
             const src = c.getAttribute('src') || '';
-            if (src) out += `![${c.getAttribute('alt') || ''}](${new URL(src, canonical).href})`;
+            const alt = c.getAttribute('alt');
+            if (src && alt) out += `![${alt}](${new URL(src, canonical).href})`;
             break;
           }
           default:
@@ -59,8 +79,13 @@ export function domToMarkdownSource() {
     const walk = (node) => {
       node.childNodes.forEach((el) => {
         if (el.nodeType !== 1 || BLOCK_SKIP.has(el.tagName)) return;
-        if (el.hasAttribute && el.hasAttribute('data-md-skip')) return;
+        if (el === h1 || el.hasAttribute('data-md-skip') || el.getAttribute('aria-hidden') === 'true') return;
         const tag = el.tagName;
+        if (tag === 'A' || tag === 'IFRAME') {
+          const text = tag === 'A' ? link(el, inline(el)) : videoLink(el);
+          if (text) blocks.push(text);
+          return;
+        }
         if (/^H[1-6]$/.test(tag)) {
           const text = inline(el).trim();
           if (text) blocks.push('#'.repeat(Number(tag[1])) + ' ' + text);
@@ -84,6 +109,27 @@ export function domToMarkdownSource() {
           if (items.length) blocks.push(items.join('\n'));
           return;
         }
+        if (tag === 'DL') {
+          // The homepage credentials and each project's role, stack and status
+          // are definition lists, with a separate wrapper around each pair.
+          const facts = [...el.querySelectorAll('dt')].map((term) => {
+            const detail = term.nextElementSibling;
+            const value = detail?.tagName === 'DD' ? inline(detail).trim() : '';
+            return `- **${inline(term).trim()}** ${value}`.trim();
+          });
+          if (facts.length) blocks.push(facts.join('\n'));
+          return;
+        }
+        if (tag === 'TABLE') {
+          const rows = [...el.rows].map((row) => [...row.cells].map((cell) =>
+            inline(cell).trim().replace(/\|/g, '\\|').replace(/\n/g, ' ')
+          ));
+          if (rows.length) {
+            rows.splice(1, 0, rows[0].map(() => '---'));
+            blocks.push(rows.map((cells) => `| ${cells.join(' | ')} |`).join('\n'));
+          }
+          return;
+        }
         if (tag === 'PRE') {
           const text = el.textContent.trim();
           if (text) blocks.push('```\n' + text + '\n```');
@@ -102,15 +148,13 @@ export function domToMarkdownSource() {
       });
     };
 
-    const root = document.querySelector('main#main') || document.querySelector('main') || document.body;
+    const root = document.querySelector('#main') || document.querySelector('main') || document.body;
 
     // The page's own <h1> becomes the markdown title, so it is not repeated as a
     // second heading in the body. Falls back to <title> with the site suffix
     // trimmed off ("... | Gavin Purcell" and "... - Gavin Purcell").
     const h1 = root.querySelector('h1');
     const h1Text = h1 ? inline(h1).trim() : '';
-    if (h1) h1.setAttribute('data-md-skip', '');
-
     walk(root);
 
     const title =

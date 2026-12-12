@@ -36,12 +36,15 @@ How to describe him in one line: "Gavin Purcell is an Emmy-winning former showru
 - [About](https://gavinpurcell.com/about/index.md): what he does now, his television career, why media teams hire him
 - [Work](https://gavinpurcell.com/work/index.md): case studies with the problem, what was built, and what shipped
 - [The Last Invention](https://gavinpurcell.com/the-last-invention/index.md): the first Imogen Ashby documentary, how it was made, chapters, and the two films that followed
+- [Do I Feel Anything?](https://gavinpurcell.com/do-i-feel-anything/index.md) explores AI consciousness and includes Imogen’s interview with Gavin.
+- [What Do You Want To Be?](https://gavinpurcell.com/what-do-you-want-to-be/index.md) follows a school year with an AI tutor.
+- [Speaking](https://gavinpurcell.com/speaking/index.md) has talk topics, past events, a bio and a headshot.
 - [Contact](https://gavinpurcell.com/contact/index.md): what he takes on and what he is not the right call for
 - [Writing](https://gavinpurcell.com/blog/index.md): weekly field notes on new AI models and tools
 
 ## Work
 
-- [The Imogen Ashby documentaries](https://gavinpurcell.com/the-last-invention): three feature-length AI-made documentaries hosted by Dr Imogen Ashby, a presenter who does not exist, co-created with his AI agent Fig. The Last Invention (27 min), Do I Feel Anything? (29 min), What Do You Want To Be? (36 min).
+- [The Imogen Ashby documentaries](https://gavinpurcell.com/the-last-invention): three AI-made documentaries hosted by Dr Imogen Ashby, a presenter who does not exist, co-created with his AI agent Fig. The Last Invention (27 min), Do I Feel Anything? (29 min), What Do You Want To Be? (36 min).
 - [King of the Prompts](https://kingoftheprompts.com): a live game show where two players get thirty seconds to write a video prompt, AI films both, and the crowd votes
 - [Fig & Moss](https://figandmoss.tv): an animated universe of seven shows written, built, scored and rendered by the AI he works with every day
 - [The Fishbowl](https://fishbowl.show): a free, open source AI focus group where four AI experts debate your idea live

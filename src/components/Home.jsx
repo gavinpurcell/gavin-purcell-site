@@ -14,13 +14,14 @@ const profileSchema = {
   name: 'Gavin Purcell | Creative Technologist',
   isPartOf: { '@id': 'https://gavinpurcell.com/#website' },
   mainEntity: { '@id': 'https://gavinpurcell.com/#person' },
-  dateModified: '2026-11-18',
+  dateModified: '2026-12-12',
 };
 
 function Home() {
   return (
     <main id="main">
       <Helmet>
+        <link rel="preload" as="image" href="/gavin-portrait-dither.webp" />
         <title>Gavin Purcell | Creative Technologist, AI Speaker for Media & Entertainment</title>
         <link rel="canonical" href="https://gavinpurcell.com/" />
         <script type="application/ld+json">{JSON.stringify(profileSchema)}</script>

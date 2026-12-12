@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { ign, loadImage } from './dither';
+import { ign } from './dither';
 
 const FPS = 12; // on twos, roughly: it should feel printed, not streamed
 const INK = [0x1a, 0x33, 0xe0];
@@ -10,10 +10,11 @@ const INK = [0x1a, 0x33, 0xe0];
 // cell by cell, and on touch screens it does the same whenever it sits in the
 // middle of the viewport. The real <video>/<img> is always underneath, so
 // the page still works with no canvas at all.
-export default function DitherPlate({ video, poster, image, alt = '', active = false, gamma = 0.85, aspect = '16 / 9', focusY = 0.5 }) {
+export default function DitherPlate({ video, poster, image, alt = '', active = false, priority = false, gamma = 0.85, aspect = '16 / 9', focusY = 0.5 }) {
   const frameRef = useRef(null);
   const canvasRef = useRef(null);
   const mediaRef = useRef(null);
+  const posterRef = useRef(null);
   const wantRef = useRef(false);
   const kickRef = useRef(() => {});
 
@@ -26,9 +27,11 @@ export default function DitherPlate({ video, poster, image, alt = '', active = f
     const frame = frameRef.current;
     const canvas = canvasRef.current;
     const media = mediaRef.current;
+    const posterImg = posterRef.current;
     if (!frame || !canvas || !media) return undefined;
 
     const ctx = canvas.getContext('2d', { willReadFrequently: true });
+    if (!ctx) return undefined;
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const touch = window.matchMedia('(hover: none), (pointer: coarse)').matches;
     const isVideo = media.tagName === 'VIDEO';
@@ -45,13 +48,13 @@ export default function DitherPlate({ video, poster, image, alt = '', active = f
     let visible = false;
     let centred = false;
     let dirty = true;
-    let posterImg = null;
-    let cancelled = false;
+    let needsSize = true;
 
     function size() {
       const w = frame.clientWidth;
       const h = frame.clientHeight;
       if (!w || !h) return;
+      needsSize = false;
       const cell = w > 900 ? 4 : 3;
       cols = Math.max(8, Math.round(w / cell));
       rows = Math.max(8, Math.round(h / cell));
@@ -73,7 +76,7 @@ export default function DitherPlate({ video, poster, image, alt = '', active = f
     function source() {
       if (isVideo) {
         if (media.readyState >= 2) return [media, media.videoWidth, media.videoHeight];
-        if (posterImg) return [posterImg, posterImg.naturalWidth, posterImg.naturalHeight];
+        if (posterImg?.naturalWidth) return [posterImg, posterImg.naturalWidth, posterImg.naturalHeight];
         return null;
       }
       return media.complete && media.naturalWidth ? [media, media.naturalWidth, media.naturalHeight] : null;
@@ -152,9 +155,10 @@ export default function DitherPlate({ video, poster, image, alt = '', active = f
     function tick(now) {
       raf = 0;
       if (!visible) return;
+      if (needsSize) size();
       const want = wantRef.current || (touch && centred) ? 1 : 0;
       const developing = colour !== want;
-      const playing = isVideo && !still && !media.paused && colour < 1;
+      const playing = isVideo && !still && !media.paused && media.readyState >= 2 && colour < 1;
       if (developing || dirty || (playing && now - last >= 1000 / FPS)) {
         if (developing) colour = want ? Math.min(1, colour + (still ? 1 : 0.07)) : Math.max(0, colour - (still ? 1 : 0.09));
         canvas.classList.toggle('is-clear', colour >= 1);
@@ -163,7 +167,9 @@ export default function DitherPlate({ video, poster, image, alt = '', active = f
           frame.dataset.printed = 'true';
         }
       }
-      if (colour !== want || dirty || playing) raf = requestAnimationFrame(tick);
+      // A pending image, failed fetch, or fully revealed plate has no new
+      // pixels to draw. Its next load, resize or interaction will wake it.
+      if (colour !== want || playing) raf = requestAnimationFrame(tick);
     }
 
     const kick = () => {
@@ -171,18 +177,15 @@ export default function DitherPlate({ video, poster, image, alt = '', active = f
     };
     kickRef.current = kick;
 
-    const near = new IntersectionObserver(
-      ([entry]) => {
-        visible = entry.isIntersecting;
-        if (isVideo && !still) {
-          if (visible) media.play().catch(() => {});
-          else media.pause();
-        }
-        kick();
-      },
-      { rootMargin: '300px 0px' }
-    );
-    near.observe(frame);
+    const viewport = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      if (isVideo && !still) {
+        if (visible) media.play().catch(() => {});
+        else media.pause();
+      }
+      kick();
+    });
+    viewport.observe(frame);
 
     // No hover on a phone: the plate in the middle of the screen develops.
     let middle = null;
@@ -198,37 +201,28 @@ export default function DitherPlate({ video, poster, image, alt = '', active = f
     }
 
     const ro = new ResizeObserver(() => {
-      size();
+      needsSize = true;
       kick();
     });
     ro.observe(frame);
 
     const onReady = () => {
+      if (posterImg && media.readyState >= 2) posterImg.hidden = true;
       dirty = true;
       kick();
     };
     media.addEventListener(isVideo ? 'loadeddata' : 'load', onReady);
     media.addEventListener('playing', onReady);
-    if (isVideo && poster) {
-      loadImage(poster)
-        .then((img) => {
-          if (cancelled) return;
-          posterImg = img;
-          onReady();
-        })
-        .catch(() => {});
-    }
-
-    size();
-    kick();
+    posterImg?.addEventListener('load', onReady);
 
     return () => {
-      cancelled = true;
       kickRef.current = () => {};
       cancelAnimationFrame(raf);
-      near.disconnect();
+      viewport.disconnect();
       middle?.disconnect();
       ro.disconnect();
+      if (isVideo) media.pause();
+      posterImg?.removeEventListener('load', onReady);
       media.removeEventListener(isVideo ? 'loadeddata' : 'load', onReady);
       media.removeEventListener('playing', onReady);
     };
@@ -237,9 +231,20 @@ export default function DitherPlate({ video, poster, image, alt = '', active = f
   return (
     <div className="plate-frame" ref={frameRef} style={{ aspectRatio: aspect }}>
       {video ? (
-        <video ref={mediaRef} src={video} poster={poster} muted loop playsInline preload="none" aria-label={alt} />
+        <>
+          <video ref={mediaRef} src={video} muted loop playsInline preload="none" aria-label={alt} />
+          {/* A native poster downloads even with preload="none". This still
+              loads lazily and stays visible if playback is unavailable. */}
+          {poster && <img ref={posterRef} src={poster} alt="" loading="lazy" />}
+        </>
       ) : (
-        <img ref={mediaRef} src={image} alt={alt} loading="lazy" />
+        <img
+          ref={mediaRef}
+          src={image}
+          alt={alt}
+          loading={priority ? 'eager' : 'lazy'}
+          fetchPriority={priority ? 'high' : undefined}
+        />
       )}
       <canvas ref={canvasRef} aria-hidden="true" />
     </div>

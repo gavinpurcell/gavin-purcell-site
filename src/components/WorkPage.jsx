@@ -30,8 +30,8 @@ const caseStudies = [
     links: [
       { label: 'About the film', href: '/the-last-invention' },
       { label: 'Watch The Last Invention', href: 'https://www.youtube.com/watch?v=cyeTIEy2qus' },
-      { label: 'Film two: Do I Feel Anything?', href: 'https://www.youtube.com/watch?v=NE84ZYfnniU' },
-      { label: 'Film three: What Do You Want To Be?', href: 'https://www.youtube.com/watch?v=TzT9lNPaVXI' },
+      { label: 'Film two: Do I Feel Anything?', href: '/do-i-feel-anything' },
+      { label: 'Film three: What Do You Want To Be?', href: '/what-do-you-want-to-be' },
     ],
   },
   {
@@ -91,7 +91,7 @@ const caseStudies = [
     built:
       'An animated universe made by the AI I work with every day. Fig writes every script, builds every scene in Three.js, composes the score from scratch, and renders the finished piece. My role is closer to showrunner than director: I greenlight, I mostly click yes, and I decide what makes the cut.',
     shipped:
-      'Twenty-eight pieces live at figandmoss.tv, sequenced in watch order with notes on what each one is referencing. The most recent has the two of them watching Grand Theft Auto VI the afternoon it hit Netflix.',
+      'The episodes live at figandmoss.tv in watch order, with notes on what each one is referencing.',
     lesson:
       'Running an ongoing show the way you would run a writers’ room, except the whole room is one AI. That is the "AI-native showrunner" half of the job.',
     image: '/figmoss-screenshot.jpg',
@@ -99,7 +99,7 @@ const caseStudies = [
     vitals: [
       { label: 'Role', value: 'Showrunner' },
       { label: 'Stack', value: 'Three.js, AI-written scripts & score' },
-      { label: 'Status', value: 'Ongoing, 28 pieces' },
+      { label: 'Status', value: 'Ongoing' },
     ],
     links: [{ label: 'Visit Fig & Moss', href: 'https://figandmoss.tv' }],
   },

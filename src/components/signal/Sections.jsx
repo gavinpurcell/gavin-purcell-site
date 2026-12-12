@@ -205,6 +205,7 @@ const offers = [
   {
     kind: 'On stage',
     title: 'Keynotes and speaking',
+    href: '/speaking',
     description: 'Two decades of TV plus daily hands-on AI, on your stage. Funny, practical, zero hype.',
     includes: [
       'AI for Actual Humans: What’s Real, What’s Hype, and What to Do About It',
@@ -228,7 +229,10 @@ export function Consulting() {
             <p className="offer-kind">{o.kind}</p>
             <h3 className="offer-title">{o.title}</h3>
             <div className="offer-body">
-              <p className="offer-desc">{o.description}</p>
+              <p className="offer-desc">
+                {o.description}
+                {o.href && <> <Link className="intro-more" to={o.href}>See talks and check availability</Link></>}
+              </p>
               <ul className="offer-list">
                 {o.includes.map((item) => (
                   <li key={item}>{item}</li>

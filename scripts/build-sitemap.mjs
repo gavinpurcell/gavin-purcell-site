@@ -9,6 +9,8 @@
 // bump it by hand when you edit one.
 import { readFileSync, writeFileSync } from 'node:fs';
 
+import { films } from '../src/content/films.js';
+
 const ORIGIN = 'https://gavinpurcell.com';
 const posts = JSON.parse(readFileSync(new URL('../src/content/posts.json', import.meta.url), 'utf8'));
 const day = (iso) => iso.slice(0, 10);
@@ -16,20 +18,21 @@ const newestPost = posts.map((p) => day(p.modified || p.date)).sort().at(-1);
 const later = (a, b) => (a > b ? a : b);
 
 const pages = [
-  { path: '/', lastmod: '2026-11-18' },
-  { path: '/blog', lastmod: later('2026-11-18', newestPost) },
-  { path: '/about', lastmod: '2026-11-18' },
-  { path: '/work', lastmod: '2026-11-18' },
-  { path: '/the-last-invention', lastmod: '2026-11-18' },
-  { path: '/contact', lastmod: '2026-08-21' },
-  { path: '/privacy', lastmod: '2026-08-21' },
-  // Hand-authored static pages under public/ (the prerender skips these).
-  { path: '/vhs-prompt-recipe', lastmod: '2026-08-25' },
+  { path: '/', lastmod: later('2026-12-12', newestPost) },
+  { path: '/blog', lastmod: later('2026-12-12', newestPost) },
+  { path: '/about', lastmod: '2026-12-12' },
+  { path: '/work', lastmod: '2026-12-12' },
+  { path: '/speaking', lastmod: '2026-12-12' },
+  ...films.map((film) => ({ path: '/' + film.slug, lastmod: '2026-12-12' })),
+  { path: '/contact', lastmod: '2026-12-12' },
+  { path: '/privacy', lastmod: '2026-12-12' },
+  // Hand-authored static pages under public/.
+  { path: '/vhs-prompt-recipe', lastmod: '2026-12-12' },
 ];
 
 const urls = [
   ...pages,
-  ...posts.map((p) => ({ path: `/blog/${p.slug}`, lastmod: day(p.modified || p.date) })),
+  ...posts.map((p) => ({ path: `/blog/${p.slug}`, lastmod: later('2026-12-12', day(p.modified || p.date)) })),
 ];
 
 const xml = [

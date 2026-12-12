@@ -18,8 +18,8 @@ const work = [
     alt: 'Dr Imogen Ashby, the AI-generated presenter, in close-up in three of her documentaries.',
     films: [
       { title: 'The Last Invention', note: '27 min', href: '/the-last-invention' },
-      { title: 'Do I Feel Anything?', note: '29 min', href: 'https://www.youtube.com/watch?v=NE84ZYfnniU' },
-      { title: 'What Do You Want To Be?', note: '36 min', href: 'https://www.youtube.com/watch?v=TzT9lNPaVXI' },
+      { title: 'Do I Feel Anything?', note: '29 min', href: '/do-i-feel-anything' },
+      { title: 'What Do You Want To Be?', note: '36 min', href: '/what-do-you-want-to-be' },
     ],
   },
   {
@@ -39,7 +39,7 @@ const work = [
     slot: 'right field',
     name: ['Fig &', 'Moss'],
     kind: 'Animated universe',
-    line: 'Seven shows written, built, scored, and rendered by the AI I work with every day. Thirty-one pieces and counting.',
+    line: 'Seven shows written, built, scored, and rendered by the AI I work with every day.',
     href: 'https://figandmoss.tv',
     video: '/loops/figmoss.mp4',
     poster: '/loops/figmoss.jpg',
@@ -115,6 +115,9 @@ function Plate({ item }) {
         <p className="plate-line">
           <span className="plate-kind">{item.kind}.</span> {item.line}
         </p>
+        {!item.films && (
+          <Link className="case-link" to={'/work#' + item.id} aria-label={'How I built ' + item.name.join(' ')}>How I built it <span aria-hidden="true">↗</span></Link>
+        )}
         {item.films && (
           <ul className="plate-films">
             {item.films.map((film) => (

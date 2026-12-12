@@ -1,39 +1,51 @@
 import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
+import { track } from '@vercel/analytics';
 import { Helmet } from 'react-helmet-async';
 import { formatDate, getPost, loadPostBody, plainExcerpt, posts } from '../content/posts';
+import { relatedWork } from '../content/related';
 import DitherPlate from './signal/DitherPlate';
 import './signal/signal.css';
 import './Page.css';
 import './BlogPost.css';
 
+function countProjectClick(event) {
+  const href = event.target.closest('a')?.getAttribute('href') || '';
+  if (/^\/(?:work|the-last-invention|do-i-feel-anything|what-do-you-want-to-be|vhs-prompt-recipe)(?:#|$)/.test(href)) {
+    track('Article to project');
+  }
+}
+
 function BlogPost() {
   const { slug } = useParams();
   const post = getPost(slug);
-  // The body is its own chunk; remember which slug it belongs to so a stale
-  // body never shows under the next post's title.
-  const [loaded, setLoaded] = useState({ slug: null, html: '', failed: false });
+  // The first visit already contains the complete article. Read it once,
+  // before React attaches, and request chunks only for subsequent stories.
+  const [loaded, setLoaded] = useState(() => {
+    const article = document.querySelector('article[data-post-slug]');
+    const html = article?.dataset.postSlug === slug
+      ? article.querySelector('.blog-post-content')?.innerHTML : '';
+    return { slug, html: html || '', failed: false };
+  });
+  const body = loaded.slug === slug ? loaded : { html: '', failed: false };
+  const [projectUrl, projectTitle] = relatedWork(slug);
 
   useEffect(() => {
-    if (!post) return undefined;
+    if (!post || body.html || body.failed) return undefined;
     let cancelled = false;
     loadPostBody(slug)
       .then((html) => !cancelled && setLoaded({ slug, html, failed: false }))
       .catch(() => !cancelled && setLoaded({ slug, html: '', failed: true }));
-    return () => {
-      cancelled = true;
-    };
-  }, [slug, post]);
+    return () => { cancelled = true; };
+  }, [slug, post, body.html, body.failed]);
 
-  const body = loaded.slug === slug ? loaded : { html: '', failed: false };
-  const error = body.failed ? 'This post failed to load. Try refreshing.' : null;
   const description = post ? plainExcerpt(post).substring(0, 155) : '';
   const [active, setActive] = useState(false);
   // The neighbours in time: the next newer post and the two before it.
   const at = posts.findIndex((p) => p.slug === slug);
   const more = at < 0 ? [] : [posts[at - 1], posts[at + 1], posts[at + 2]].filter(Boolean);
 
-  if (error || !post) {
+  if (!post) {
     return (
       <main id="main" className="page">
         <Helmet>
@@ -41,7 +53,7 @@ function BlogPost() {
           <meta name="robots" content="noindex" />
         </Helmet>
         <h1 className="page-title">Not here</h1>
-        <p className="page-lede">{error || 'There is no post at this address.'}</p>
+        <p className="page-lede">There is no post at this address.</p>
         <Link to="/blog" className="page-cta">All writing</Link>
       </main>
     );
@@ -53,18 +65,6 @@ function BlogPost() {
         <title>{post.title} - Gavin Purcell</title>
         <meta name="description" content={description} />
         <link rel="canonical" href={`https://gavinpurcell.com/blog/${post.slug}`} />
-        <meta property="og:title" content={post.title} />
-        <meta property="og:description" content={description} />
-        <meta property="og:type" content="article" />
-        <meta property="og:url" content={`https://gavinpurcell.com/blog/${post.slug}`} />
-        {post.featuredImage && (
-          <meta
-            property="og:image"
-            content={post.featuredImage.startsWith('/')
-              ? `https://gavinpurcell.com${post.featuredImage}`
-              : post.featuredImage}
-          />
-        )}
         <meta property="article:published_time" content={post.date} />
         <meta property="article:modified_time" content={post.modified} />
         <meta property="article:author" content={post.author.name} />
@@ -82,11 +82,13 @@ function BlogPost() {
             "dateModified": post.modified,
             "author": {
               "@type": "Person",
+              "@id": "https://gavinpurcell.com/#person",
               "name": post.author.name,
               "url": "https://gavinpurcell.com"
             },
             "publisher": {
               "@type": "Person",
+              "@id": "https://gavinpurcell.com/#person",
               "name": "Gavin Purcell",
               "url": "https://gavinpurcell.com",
               "logo": {
@@ -103,7 +105,7 @@ function BlogPost() {
         </script>
       </Helmet>
 
-      <article id="main" className="page post">
+      <article id="main" className="page post" data-post-slug={slug}>
         <header className="post-head">
           <p className="post-meta">
             <time dateTime={post.date}>{formatDate(post.date)}</time>
@@ -120,11 +122,11 @@ function BlogPost() {
             onPointerEnter={(e) => e.pointerType === 'mouse' && setActive(true)}
             onPointerLeave={() => setActive(false)}
           >
-            <DitherPlate image={post.featuredImage} alt={post.title} aspect="3 / 2" gamma={1} active={active} />
+            <DitherPlate priority image={post.featuredImage} alt={post.title} aspect="3 / 2" gamma={1} active={active} />
           </div>
         )}
 
-        <div className="post-layout">
+        <div className="post-layout" onClickCapture={countProjectClick}>
           <aside className="post-aside">
             <p>
               By <Link to="/about">{post.author.name}</Link>, from the{' '}
@@ -135,11 +137,19 @@ function BlogPost() {
             </p>
             <Link to="/blog">All writing</Link>
           </aside>
-          <div
-            className="blog-post-content"
-            aria-busy={!body.html}
-            dangerouslySetInnerHTML={{ __html: body.html }}
-          />
+          <div>
+            {body.failed ? (
+              <p role="alert">The article couldn’t load. <a href={'/blog/' + slug}>Try again</a></p>
+            ) : (
+              <div className="blog-post-content" aria-busy={!body.html}
+                dangerouslySetInnerHTML={{ __html: body.html }} />
+            )}
+            <aside className="related-work">
+              <h2>From my work</h2>
+              <p><Link to={projectUrl}>{projectTitle}</Link></p>
+              <p className="post-invite"><Link to="/contact">Talk to me about your project</Link></p>
+            </aside>
+          </div>
         </div>
 
         {more.length > 0 && (

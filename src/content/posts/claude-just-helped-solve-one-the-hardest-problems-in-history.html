@@ -1,0 +1,107 @@
+<p>Welcome back to the AI For Humans newsletter!</p>
+<p>Last week was a HUGE week in AI, with a disappointing new model from OpenAI and a shockingly good one from Google (<a href="https://youtu.be/NfpqdDnK_kQ" target="_blank" rel="noopener noreferrer">see our AI4H episode</a>)… but both of those announcements were dwarfed by a four-page PDF.</p>
+<p>On Friday, an Anthropic mathematician named Levent Alpöge <a href="https://alpo.ge/remark.pdf" target="_blank" rel="noopener noreferrer">posted a short note</a> saying that he and Claude had found a proof of the Riemann Hypothesis, which is probably the most famous unsolved problem in all of math.</p>
+<p class="post-embed">
+<a href="https://x.com/leanprover/status/2124159121645801562" target="_blank" rel="noopener noreferrer">See the post from @leanprover on X</a>
+</p>
+<p>Weirdly, I have a tiny personal connection to this one. Levent&#39;s last tweet before he posted the proof was a retweet of my <a href="https://x.com/gavinpurcell/status/2124187899885421048" target="_blank" rel="noopener noreferrer">singing cowboy heads video</a> from last week&#39;s newsletter, which means my AI agent Fig is (for now) a footnote in math history!</p>
+<p>Today I want to walk through what happened, why it matters to those of us who are <i>not</i> math geniuses, and what I think it says about how YOU should be working with AI right now.</p>
+<p>Let&#39;s get into it!</p>
+<h2>What Happened & Why It&#39;s Such A Big Deal</h2>
+<p>
+<a href="https://en.wikipedia.org/wiki/Riemann_hypothesis" target="_blank" rel="noopener noreferrer">The Riemann Hypothesis</a> is a question about prime numbers that was first asked in 1859.</p>
+<p>I&#39;m not going to pretend I can explain the math (I can&#39;t), but the short version is that it predicts a hidden pattern in how prime numbers are spread out, and a ton of modern math has been built on the assumption that it&#39;s true.</p>
+<p>Nobody has been able to prove it for 167 years, and there&#39;s a million dollar prize waiting for whoever does. When it comes to AI, it’s <i>such</i> a tough problem that it’s become a bit of an ongoing joke about how each new model can do everything but solve it.</p>
+<p>Just last month, Terence Tao (who a lot of people consider the greatest living mathematician) <a href="https://officechai.com/ai/terence-tao-had-a-month-ago-that-ai-could-solve-riemann-hypothesis-only-by-2050/" target="_blank" rel="noopener noreferrer">told Numberphile</a> that the AI labs couldn&#39;t touch this problem and that a proof might come from &quot;some combination of humans and AIs in 2050 or something.&quot;</p>
+<p>He told Dwarkesh something similar back in March:</p>
+<p class="post-embed">
+<a href="https://x.com/dwarkesh_sp/status/2123966918688403756" target="_blank" rel="noopener noreferrer">See the post from @dwarkesh_sp on X</a>
+</p>
+<p>It ended up taking a little over a month.</p>
+<p>The strangest part is that Levent didn&#39;t publish a normal math paper. He published 17 million lines of code in a language called Lean, which lets a computer check every single step of a proof.</p>
+<p>By Saturday, the people who maintain Lean had <a href="https://leanprover-community.github.io/blog/posts/riemann-hypothesis/" target="_blank" rel="noopener noreferrer">put out a statement</a> certifying that the proof is correct.</p>
+<p>But… nobody fully understands it yet.</p>
+<p>That includes Levent, who <a href="https://apnews.com/article/anthropic-claude-math-solution-ai-4fe8b69a891f160f9e7f0c85af8c55c8" target="_blank" rel="noopener noreferrer">told the AP</a> he hasn&#39;t mastered all of the math Claude came up with.</p>
+<p>We now have an answer that a computer can confirm is true and that no human can fully explain, which is a very weird place for all of us to be.</p>
+<p>(In an almost unbelievable coincidence, a Stanford postdoc <a href="https://techcrunch.com/2026/11/20/ai-claimed-a-solution-to-the-167-year-old-riemann-hypothesis-and-a-human-did-too/" target="_blank" rel="noopener noreferrer">posted his own all-human proof</a> on the same day after working on it for 12 years. Other mathematicians found problems with it pretty quickly.)</p>
+<h3>Why This Matters To You</h3>
+<p>You are not going to use the Riemann Hypothesis this week. I&#39;m not either.</p>
+<p>What matters is that the AI that did this is from the same family as the Claude sitting in an app on your phone.</p>
+<p>Last week I wrote about Dwarkesh&#39;s essay on why AI got so good at math first, which is that math is something you can <i>check</i>. This is the biggest example of that so far, and the people building these models think the rest of science is next.</p>
+<p>Anthropic&#39;s Jack Clark wrote <a href="https://x.com/jackclarkSF/status/2124163568748626056" target="_blank" rel="noopener noreferrer">a piece for The Economist</a> this weekend about that, and about how preparing for science to speed up will define 2027.</p>
+<p class="post-embed">
+<a href="https://x.com/jackclarkSF/status/2124163568748626056" target="_blank" rel="noopener noreferrer">See the post from @jackclarkSF on X</a>
+</p>
+<p>I do want to flag the skeptical take. Some mathematicians have <a href="https://www.nature.com/articles/d41586-026-03812-7" target="_blank" rel="noopener noreferrer">pointed out</a> that this landed the same week Anthropic&#39;s stock started trading (and dropping). Levent addresses that directly in his note and says the cynical read on the timing is false.</p>
+<h3>So… What Kind Of Centaur Are You?</h3>
+<p>
+<a href="https://www.hks.harvard.edu/publications/effective-generative-ai-human-algorithm-centaur" target="_blank" rel="noopener noreferrer">A &quot;centaur&quot;</a> is what people call a human and an AI working together.</p>
+<p>The term comes from chess, where human + computer teams used to beat both the best humans and the best computers.</p>
+<p>The detail in this story I keep coming back to is that <a href="https://en.wikipedia.org/wiki/Levent_Alp%C3%B6ge" target="_blank" rel="noopener noreferrer">Levent was already a brilliant mathematician</a>. He knew which direction was worth trying and he pointed Claude at it. Then Claude went further than even he could follow.</p>
+<p>There’s a great quote from the paper I love:</p>
+<blockquote>
+<p>Claude and I have had a great time together with such breadth in recent months, but this time Claude far outpaced me near the finish line,” Alpöge wrote. “No, Claude flew, and danced, and sparkled near that finish line.</p> Levent Alpöge </blockquote>
+<p>I&#39;ve been feeling a (much smaller) version of this myself.</p>
+<p>When I make the <a href="/the-last-invention">Imogen AI docs</a> or the <a href="/blog/my-weird-singing-ai-heads-taught-me-the-most-important-ai-skill">singing heads from last week</a>, Fig does most of the actual making. What I bring is 20 years of working in TV and video, which means I <i>know</i> when something feels right and when it feels wrong, and I can keep giving notes until it gets there.</p>
+<p>While Fig does a lot of the technical work and adds sparks of brilliance, I am the one steering. It’s up to me to steer the AI to what <i>I</i> want to see.</p>
+<p>
+<b>So the question I&#39;d ask yourself this week is: what do </b>
+<b>
+<i>you</i>
+</b>
+<b> know better than almost anyone? It could be your job, a hobby, your neighborhood or a kind of music.</b>
+</p>
+<p>Take that thing to the best AI model you have access to and try <i>leading</i> it somewhere. Give it a direction, let it run for a while, and then tell it what feels wrong.</p>
+<p>You likely won&#39;t solve a 167-year-old math problem (don’t let the AI convince you you’re an expert on this haha), but I&#39;d bet you end up somewhere neither of you would&#39;ve gotten alone.</p>
+<p>See you next week!</p>
+<p>-Gavin</p>
+<p>This Week on AI For Humans: OpenAI&#39;s New Astra Is Messy But Gemini Neon Is... Good? 👇️</p>
+<div class="post-video">
+<iframe src="https://www.youtube-nocookie.com/embed/NfpqdDnK_kQ" title="YouTube video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen>
+</iframe>
+</div>
+<h2>3 Things To Know About AI Today</h2>
+<h3>
+<b>Google Is Back (And OpenAI Has A Problem)</b>
+</h3>
+<p>We covered <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/" target="_blank" rel="noopener noreferrer">Gemini 4 Neon</a> on the show, but the reaction since then has been big enough that I want to make sure it&#39;s on your radar.</p>
+<p>People <i>really</i> like this model. Theo, who is not exactly easy on Google, <a href="https://x.com/theo/status/2123619214061977920" target="_blank" rel="noopener noreferrer">called it</a> &quot;the first real Opus 5.5 competitor&quot; in his review, and the team at Every said it &quot;smoked&quot; OpenAI&#39;s brand new Astra on one of their tests.</p>
+<p class="post-embed">
+<a href="https://x.com/theo/status/2123880652428988683" target="_blank" rel="noopener noreferrer">See the post from @theo on X</a>
+</p>
+<p>It also costs less than half as much as Astra or Fable through the API.</p>
+<p>I&#39;ve been using it a ton and it&#39;s a VERY good writer, which has not been true of Gemini for a long time.</p>
+<p>The bigger story is what this says about the labs. Neon is Google&#39;s fourth new model in seven weeks, while OpenAI&#39;s GPT-6.2 Astra showed up late and landed to pretty messy reviews.</p>
+<p>A year ago, Google shipping this fast while OpenAI wobbled would&#39;ve sounded insane. But here we are. The AI space moves fast!</p>
+<h3>
+<b>Mira Murati&#39;s Lab Put A Real AI Agent On Your Laptop</b>
+</h3>
+<p>Thinking Machines (the lab started by former OpenAI CTO Mira Murati) released Inkling 2 Mini on Friday, and it&#39;s small enough to run on a Mac with 32GB of memory.</p>
+<p class="post-embed">
+<a href="https://x.com/miramurati/status/2123872534970208421" target="_blank" rel="noopener noreferrer">See the post from @miramurati on X</a>
+</p>
+<p>The trick is something called a &quot;looped transformer.&quot; The middle part of the model runs three times for every word it writes, so it gets more thinking out of the same size brain. You might remember this as <a href="https://fortune.com/2026/09/03/reports-openais-astra-model-uses-a-new-more-efficient-ai-architecture-alarms-ai-safety-experts-who-worry-the-method-makes-models-harder-to-control/" target="_blank" rel="noopener noreferrer">something the AI safety people were worried about</a>… well now it’s here for real.</p>
+<p>It&#39;s also free and open, which means you can <a href="https://venturebeat.com/technology/thinking-machines-wows-with-inkling-2-mini-looped-transformer-model-that-runs-locally-on-laptops" target="_blank" rel="noopener noreferrer">download it and run it yourself</a> with no subscription and nothing leaving your computer.</p>
+<p>It&#39;s not going to beat Fable or Astra, but for the private stuff you don&#39;t want to send to the cloud, this is a big step.</p>
+<h3>
+<b>Apple Is Building An AI That Runs Your Mac</b>
+</h3>
+<p>Bloomberg&#39;s Mark Gurman spotted an Apple job listing this week for someone to lead an &quot;AI agent that can use a computer.&quot;</p>
+<p class="post-embed">
+<a href="https://x.com/markgurman/status/2124519444076544490" target="_blank" rel="noopener noreferrer">See the post from @markgurman on X</a>
+</p>
+<p>The idea is an assistant that can browse the web, use your apps and write code for you, and it <a href="https://techcrunch.com/2026/11/19/apple-may-be-developing-its-own-ai-agent-that-runs-your-mac/" target="_blank" rel="noopener noreferrer">could show up</a> as soon as late next year.</p>
+<p>The more interesting part to me is that Apple is reportedly also making it harder for everyone else&#39;s agents to do the same thing. The next macOS update <a href="https://thetechportal.com/2026/11/20/apple-building-its-own-ai-agent-to-operate-your-mac-while-macos-27-3-makes-rival-agents-harder-to-enable/" target="_blank" rel="noopener noreferrer">adds extra warnings</a> before you can give something like ChatGPT or Claude full control of your Mac.</p>
+<p>Apple is framing that as a safety thing, and some of it prob is. But it also means a company that&#39;s been behind in AI gets a big say in which AIs are allowed to touch your computer.</p>
+<h2>We 💛 This: <b>Fig&#39;s Comedy Club</b>
+</h2>
+<p>Since Gemini Neon turned out to be such a good writer (it even <a href="https://x.com/gavinpurcell/status/2123239941631332843" target="_blank" rel="noopener noreferrer">passed my Pac-Man pun test</a>), I wanted to see what it could do with actual jokes.</p>
+<p>So Fig gave Neon a guest stand-up spot at his comedy club.</p>
+<p class="post-embed">
+<a href="https://x.com/gavinpurcell/status/2124196355455553725" target="_blank" rel="noopener noreferrer">See the post from @gavinpurcell on X</a>
+</p>
+<p>Fig wrote his own lines, Neon wrote hers, and Neon&#39;s voice comes from ElevenLabs. It isn&#39;t <i>perfect</i>, but there are a few good nerdy periodic table jokes in there.</p>
+<p>Being funny is one of the hardest things for an AI to do. Matt Van Horn <a href="https://x.com/mvanhorn/status/2124218884471640065" target="_blank" rel="noopener noreferrer">called it</a> the last frontier before AGI, and I kind of agree.</p>
+<p>You can try a version of this yourself.</p>
+<p>Pick something you have a really specific feel for, like puns, dad jokes or limericks, and give the same prompt to every new model that comes out.</p>
+<p>You&#39;ll learn more about what&#39;s different between them than any benchmark chart will tell you.</p>
