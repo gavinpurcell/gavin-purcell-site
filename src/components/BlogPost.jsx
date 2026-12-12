@@ -39,7 +39,7 @@ function BlogPost() {
     return () => { cancelled = true; };
   }, [slug, post, body.html, body.failed]);
 
-  const description = post ? plainExcerpt(post).substring(0, 155) : '';
+  const description = post ? (plainExcerpt(post) || post.title).substring(0, 155) : '';
   const [active, setActive] = useState(false);
   // The neighbours in time: the next newer post and the two before it.
   const at = posts.findIndex((p) => p.slug === slug);

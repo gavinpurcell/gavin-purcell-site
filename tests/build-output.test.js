@@ -99,7 +99,15 @@ test('every prerendered post carries its body, not just its headline', () => {
   const posts = JSON.parse(readFileSync(new URL('../src/content/posts.json', import.meta.url).pathname, 'utf8'));
   for (const post of posts) {
     const md = readFileSync(join(DIST, 'blog', post.slug, 'index.md'), 'utf8');
-    assert.ok(md.length > 2500, `${post.slug} markdown is only ${md.length} chars: the lazy body did not load before the snapshot`);
+    // A short newsletter can be complete. Test its own words in the Markdown
+    // between the byline and project links, excluding the surrounding page.
+    const source = readFileSync(new URL(`../src/content/posts/${post.slug}.html`, import.meta.url), 'utf8');
+    const words = (s) => s.toLowerCase().match(/[a-z]{3,}/g) || [];
+    const original = words(source.replace(/<[^>]*>|&[^;\s]{1,16};/g, ' '));
+    const body = md.split('[All writing](https://gavinpurcell.com/blog)')[1]?.split('## From my work')[0] || '';
+    const rendered = new Set(words(body));
+    const found = original.filter((word) => rendered.has(word)).length;
+    assert.ok(original.length > 0 && found >= original.length * 0.9, `${post.slug} Markdown is missing text (${found}/${original.length} words)`);
   }
 });
 

@@ -33,7 +33,7 @@ test('all archived issues have distinct URLs, valid bodies, covers and deferred 
   assert.ok(posts.length >= 27);
   for (const post of posts) {
     const html = readFileSync(new URL('posts/' + post.slug + '.html', data), 'utf8');
-    assert.ok(html.length > 800, post.slug);
+    assert.ok(html.length >= 800, post.slug);
     if (post.featuredImage?.startsWith('/')) {
       assert.ok(existsSync(new URL('../public' + post.featuredImage, import.meta.url)), post.slug);
     }

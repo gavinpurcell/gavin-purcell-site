@@ -2,7 +2,7 @@
   font-size: clamp(2.6rem, 7vw, 8rem);
 }
 
-.speaking .page-lede {
+.speaking .page-head .page-lede {
   margin-bottom: clamp(24px, 3vw, 40px);
   font-size: clamp(1.45rem, 2.35vw, 2.5rem);
   line-height: 1.16;
