@@ -1,5 +1,27 @@
 [
   {
+    "id": 31,
+    "title": "I Asked GPT-6.3 Astra To Build An Entire NYC Block. It Did.",
+    "excerpt": "<p>Is OpenAI Back? This new model wows us and the world.</p>",
+    "slug": "i-asked-an-gpt-6-3-astra-to-build-an-entire-nyc-block-it-did",
+    "sourceId": "https://aiforhumans.beehiiv.com/p/i-asked-an-gpt-6-3-astra-to-build-an-entire-nyc-block-it-did",
+    "date": "2026-12-14T15:00:00.000Z",
+    "modified": "2026-12-14T15:00:00.000Z",
+    "author": {
+      "name": "Gavin Purcell",
+      "avatar": null
+    },
+    "featuredImage": "/post-art/i-asked-an-gpt-6-3-astra-to-build-an-entire-nyc-block-it-did.webp",
+    "categories": [
+      {
+        "id": 1,
+        "name": "AI & Media",
+        "slug": "ai-media"
+      }
+    ],
+    "tags": []
+  },
+  {
     "id": 30,
     "title": "Is The Internet Broken? Not Yet.",
     "excerpt": "<p>What The AI Encryption Panic Means For You</p>",
